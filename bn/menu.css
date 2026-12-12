@@ -21,6 +21,8 @@
 .mn__lg{display:flex;gap:6px}
 .mn__lg span{border:1px solid rgba(255,255,255,.5);padding:4px 8px;cursor:pointer}
 .mn__lg span.on{background:var(--w);color:var(--k)}
+.mn__led{display:inline-flex;gap:8px;border:1px solid rgba(255,255,255,.5);padding:4px 8px;margin-bottom:18px;text-transform:uppercase}
+.mn__led:hover{background:var(--w);color:var(--k);text-decoration:none!important}
 .mn__leg{color:var(--g);display:flex;gap:14px;margin-top:14px}
 .mn__leg a:hover{color:var(--w)}
 /* voci */

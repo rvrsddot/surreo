@@ -27,7 +27,8 @@
           <div><dt>${T('Scrivici', 'Write to us')}</dt><dd><a href="mailto:surreocreative@gmail.com">surreocreative@gmail.com</a><br><a href="https://wa.me/393313510091">WhatsApp +39 331 3510091</a></dd></div>
           <div><dt>${T('Segui', 'Follow')}</dt><dd><a href="https://www.instagram.com/surreo_studio/" target="_blank" rel="noopener">Instagram @surreo_studio</a></dd></div>
         </dl>
-        <div><dt style="color:var(--g);margin-bottom:6px">${T('Lingua', 'Language')}</dt><span class="mn__lg"><span data-l="it">IT</span><span data-l="en">EN</span></span>
+        <div><a class="mn__led mono" href="/kiama-ledwall/">Ledwall <span>↗</span></a>
+          <dt style="color:var(--g);margin-bottom:6px">${T('Lingua', 'Language')}</dt><span class="mn__lg"><span data-l="it">IT</span><span data-l="en">EN</span></span>
           <div class="mn__leg"><a href="/cv.html">CV</a><a href="/cv2.html">CV2</a><a href="/privacy.html">Privacy</a><span>© 2026</span></div></div>
       </aside>
       <nav class="mn__nav" aria-label="${T('Sezioni', 'Sections')}">${ITEMS.map((x, i) => `
