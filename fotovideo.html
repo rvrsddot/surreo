@@ -36,6 +36,8 @@ body{background:var(--k)}
 .ed__grid button{display:block;padding:0;border:0;background:#111;cursor:zoom-in;overflow:hidden;flex:var(--r) 1 calc(var(--r)*var(--rh));min-width:0}
 .ed__grid img{display:block;width:100%;height:auto}
 .ed__grid button[hidden]{display:none}
+.ed__link{grid-column:1/6;margin-top:var(--gut);min-height:44px;align-items:center}
+@media (max-width:700px){.ed__link{grid-column:1/13}}
 .ed__more{grid-column:9/13;margin-top:var(--gut);background:none;color:var(--w);cursor:pointer;min-height:44px;font-family:var(--mono)}
 @media (max-width:700px){.ed__more{grid-column:1/13}}
 .msg{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
@@ -76,6 +78,7 @@ body{background:var(--k)}
   <section class="g ed" id="arch">
     <div class="ed__head mono"><span data-en="Architecture">Architecture</span><span data-en="21 photos">21 foto</span></div>
     <div class="ed__grid" data-alt="Architecture"></div>
+    <a class="btn mono ed__link" href="/fotografia-architettura.html"><span data-en="Architecture photography service (Italian)">Fotografia di architettura per studi e imprese</span><span>→</span></a>
   </section>
   <section class="g ed" id="sww">
     <div class="ed__head mono"><span data-en="SWW × Centauroos">SWW × Centauroos</span><span data-en="116 photos">116 foto</span></div>
