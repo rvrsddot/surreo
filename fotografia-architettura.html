@@ -138,7 +138,7 @@ details p{padding-top:10px;max-width:60ch}
 }
 </style>
 </head>
-<body data-page="fotovideo">
+<body data-page="drone">
 <main>
 <section class="hero dark" id="top">
  <div class="hero__ph gi" id="heroPh"><img src="/assets/architettura/fotografia-architettura-volumi.webp" srcset="/assets/architettura/fotografia-architettura-volumi-900.webp 900w, /assets/architettura/fotografia-architettura-volumi.webp 1920w" sizes="100vw" fetchpriority="high" alt="Fotografia di architettura industriale nelle Marche" class="base"><img src="/assets/architettura/fotografia-architettura-volumi.webp" alt="" class="sl"><img src="/assets/architettura/fotografia-architettura-volumi.webp" alt="" class="sl"></div><div class="hero__scan"></div>
@@ -243,7 +243,10 @@ let x0 = null, y0 = 0;
 hero.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
 hero.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }, {passive:true});
-build(); mark(); arm(); document.fonts.ready.then(fit);
+const toDrone = () => location.hash === '#drone';
+if (toDrone()) { cur = 2; photo(); }
+build(); mark(); if (!toDrone()) arm(); document.fonts.ready.then(fit);
+addEventListener('hashchange', () => { if (toDrone()) { go(2, 1); scrollTo(0, 0); } });
 addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; build(); } });
 const frame = now => { if (!vis || document.hidden) return; requestAnimationFrame(frame); if (now - last < 90) return; last = now; breathe(now/1000); };
 new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !vis && !RM) requestAnimationFrame(frame); vis = v; }).observe(hero);

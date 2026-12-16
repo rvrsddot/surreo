@@ -8,6 +8,7 @@
   const ITEMS = [
     ['progetti', 'Project', 'Showcase · Video · Motion · Website', '/progetti.html'],
     ['fotovideo', 'Photo & Film', 'Photography · Moving image', '/fotovideo.html'],
+    ['drone', 'Drone', T('Architettura · Cantieri', 'Architecture · Building sites'), '/fotografia-architettura.html#drone'],
     ['lapidary', 'Lapidary', T('Scrittura · Font trovati per strada', 'Lettering · Fonts found on the street'), '/lapidary.html', 1],
     ['about', 'About', T('Studio · Manifesto · Come lavoriamo', 'Studio · Manifesto · How we work'), onHome ? '#about' : H + '#about'],
     ['workshok', 'Workshok', T('Design · Architettura · Since 2018', 'Design · Architecture · Since 2018'), '/workshok/', 1],
@@ -17,7 +18,7 @@
   <div class="mn" id="mn" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
     <div class="mn__top">
       <a class="mn__logo" href="${H}">SURREO</a>
-      <span class="mn__cnt mono">${T('Menu · 05 sezioni', 'Menu · 05 sections')}</span>
+      <span class="mn__cnt mono">${T('Menu · 06 sezioni', 'Menu · 06 sections')}</span>
       <div class="mn__r"><span class="mn__lg mono"><span data-l="it">IT</span><span data-l="en">EN</span></span><button class="mn__x" id="menuClose"><i></i>${T('Chiudi', 'Close')}</button></div>
     </div>
     <div class="mn__g">

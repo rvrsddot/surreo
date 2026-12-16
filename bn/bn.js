@@ -11,6 +11,7 @@
   const nav = [
     ['/progetti.html', 'Project', 'Showcase · Video · Motion · Website', 'progetti'],
     ['/fotovideo.html', 'Photo &amp; Film', 'Photography · Moving image', 'fotovideo'],
+    ['/fotografia-architettura.html#drone', 'Drone', 'Architettura · Cantieri · Drone', 'drone'],
     ['/lapidary.html', 'Lapidary', 'Scrittura · Font trovati per strada', 'lapidary', 1],
     [H + '#about', 'About', 'Studio · Manifesto · Come lavoriamo', 'about'],
     ['/workshok/', 'Workshok', 'Design · Architettura · Since 2018', 'workshok', 1],
@@ -20,7 +21,7 @@
   document.body.insertAdjacentHTML('afterbegin', `
   <header class="hd">
     <a class="hd__logo" href="${H}">SURREO</a>
-    <nav class="hd__nav mono">${nav.slice(0, 5).map(n => `<a href="${n[0]}"${n[3] === page ? ' aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
+    <nav class="hd__nav mono">${nav.slice(0, 6).map(n => `<a href="${n[0]}"${n[3] === page ? ' aria-current="page"' : ''}>${n[1]}</a>`).join('')}</nav>
     <div class="hd__r mono"><span class="lang-chip mono" role="group" aria-label="Lingua · Language"><button type="button" data-lang="it" lang="it" aria-label="Italiano">IT</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span><button class="hd__menu mono" id="menuOpen">Menu</button></div>
   </header>`);
   document.body.insertAdjacentHTML('beforeend', `
