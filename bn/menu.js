@@ -9,8 +9,8 @@
     ['progetti', 'Project', 'Showcase · Video · Motion · Website', '/progetti.html'],
     ['fotovideo', 'Photo & Film', 'Photography · Moving image', '/fotovideo.html'],
     ['drone', 'Drone', T('Architettura · Cantieri', 'Architecture · Building sites'), '/fotografia-architettura.html#drone'],
-    ['lapidary', 'Lapidary', T('Scrittura · Font trovati per strada', 'Lettering · Fonts found on the street'), '/lapidary.html', 1],
     ['about', 'About', T('Studio · Manifesto · Come lavoriamo', 'Studio · Manifesto · How we work'), onHome ? '#about' : H + '#about'],
+    ['lapidary', 'Lapidary', T('Scrittura · Font trovati per strada', 'Lettering · Fonts found on the street'), '/lapidary.html', 1],
     ['workshok', 'Workshok', T('Design · Architettura · Since 2018', 'Design · Architecture · Since 2018'), '/workshok/', 1],
   ];
   const esc = s => s.replace(/&/g, '&amp;');
@@ -33,7 +33,8 @@
           <div class="mn__leg"><a href="/cv.html">CV</a><a href="/cv2.html">CV2</a><a href="/privacy.html">Privacy</a><span>© 2026</span></div></div>
       </aside>
       <nav class="mn__nav" aria-label="${T('Sezioni', 'Sections')}">${ITEMS.map((x, i) => `
-        <a href="${x[3]}"${x[4] ? ' class="ext"' : ''} style="--i:${i}"${x[0] === page ? ' aria-current="page"' : ''}>
+        ${x[0] === 'lapidary' ? '<div class="mn__side"><span class="mono">Side project</span><i></i></div>' : ''}
+        <a href="${x[3]}" class="mn__k-${x[0]}${x[4] ? ' ext' : ''}" style="--i:${i}"${x[0] === page ? ' aria-current="page"' : ''}>
           <span class="mn__n mono">0${i + 1}</span>
           <span class="mn__nm"><b>${esc(x[1])}</b>${x[0] === page ? `<span class="mn__here">${T('Sei qui', 'You are here')}</span>` : ''}</span>
           <span class="mn__d">${esc(x[2])}</span><span class="mn__ar">${x[4] ? '↗' : '→'}</span></a>`).join('')}
