@@ -27,6 +27,55 @@
           ]
         },
         {
+          "id": "ymir-fafa-vini",
+          "name": "YMIR — FAFÁ VINI",
+          "type": "Project X",
+          "description": "Grafica e pack per una linea di vini: etichette e mockup delle bottiglie Arsè (Terre Picene) e Prima Sete (Bianco Piceno), costruite attorno a due illustrazioni pittoriche, la vigna con il rivolo d'acqua e la vite sospesa che versa il vino a cascata. Diverse proposte di forma e impaginazione dell'etichetta.",
+          "description_en": "Graphics and packaging for a wine line: label designs and bottle mockups for Arsè (Terre Picene) and Prima Sete (Bianco Piceno), built around two painterly illustrations, the vineyard with a thread of water and the floating vine pouring wine in a cascade. Several label shapes and layouts explored.",
+          "tags": [
+            "Packaging",
+            "Label Design",
+            "Graphic Design",
+            "Illustration"
+          ],
+          "frames": [
+            "assets/projects/ymir-fafa-vini/01.jpg",
+            "assets/projects/ymir-fafa-vini/02.jpg",
+            "assets/projects/ymir-fafa-vini/03.jpg",
+            "assets/projects/ymir-fafa-vini/04.jpg",
+            "assets/projects/ymir-fafa-vini/05.jpg",
+            "assets/projects/ymir-fafa-vini/06.jpg",
+            "assets/projects/ymir-fafa-vini/07.jpg",
+            "assets/projects/ymir-fafa-vini/08.jpg",
+            "assets/projects/ymir-fafa-vini/09.jpg",
+            "assets/projects/ymir-fafa-vini/10.jpg",
+            "assets/projects/ymir-fafa-vini/11.jpg",
+            "assets/projects/ymir-fafa-vini/12.jpg",
+            "assets/projects/ymir-fafa-vini/13.jpg"
+          ]
+        },
+        {
+          "id": "liquorificio-social",
+          "name": "LIQUORIFICIO 4.0 — POST SOCIAL",
+          "type": "Project X",
+          "description": "Campagna social di Natale per Liquorificio 4.0: calendario degli eventi di dicembre, orari di apertura \"Calen-Dario\", la serata \"Spiriti Aperti\" e il box regalo con sconto. Un personaggio, Dario, accompagna tutta la serie con un tono ironico e retrò, tra pop art, carta stampata e retini.",
+          "description_en": "Christmas social campaign for Liquorificio 4.0: the December events calendar, the \"Calen-Dario\" opening hours, the \"Spiriti Aperti\" tasting night and the discounted gift box. A character, Dario, runs through the whole series with an ironic, retro tone made of pop art, printed paper and halftones.",
+          "tags": [
+            "Social Media Content",
+            "Graphic Design",
+            "Brand Identity"
+          ],
+          "frames": [
+            "assets/projects/liquorificio-social/01.jpg",
+            "assets/projects/liquorificio-social/02.jpg",
+            "assets/projects/liquorificio-social/03.jpg",
+            "assets/projects/liquorificio-social/04.jpg",
+            "assets/projects/liquorificio-social/05.jpg",
+            "assets/projects/liquorificio-social/06.jpg",
+            "assets/projects/liquorificio-social/07.jpg"
+          ]
+        },
+        {
           "id": "suburbi",
           "name": "SUBURBIÆ FEST",
           "type": "Project X",
@@ -54,7 +103,8 @@
             "assets/projects/suburbi/12.jpg",
             "assets/projects/suburbi/13.jpg",
             "assets/projects/suburbi/14.jpg",
-            "assets/projects/suburbi/15.jpg"
+            "assets/projects/suburbi/15.jpg",
+            "assets/projects/suburbi/16.jpg"
           ]
         },
         {
@@ -96,7 +146,16 @@
             "assets/projects/magno-pack/04.jpg",
             "assets/projects/magno-pack/05.jpg",
             "assets/projects/magno-pack/06.jpg",
-            "assets/projects/magno-pack/07.jpg"
+            "assets/projects/magno-pack/07.jpg",
+            "assets/projects/magno-pack/08.jpg",
+            "assets/projects/magno-pack/09.jpg",
+            "assets/projects/magno-pack/10.jpg",
+            "assets/projects/magno-pack/11.jpg",
+            "assets/projects/magno-pack/12.jpg",
+            "assets/projects/magno-pack/13.jpg",
+            "assets/projects/magno-pack/14.jpg",
+            "assets/projects/magno-pack/15.jpg",
+            "assets/projects/magno-pack/16.jpg"
           ]
         },
         {
@@ -744,7 +803,7 @@
         },
         {
           "id": "mybestlazio",
-          "name": "MYBESTLAZIO",
+          "name": "DMO — MYBESTLAZIO E EXOTIQUE",
           "type": "Project X",
           "description": "Creazione di locandine vettoriali altamente personalizzate e illustrate per promuovere il turismo nella Regione Lazio, con uno stile unico e riconoscibile che valorizza le peculiarità del territorio.",
           "description_en": "Highly customised, illustrated vector posters promoting tourism in the Lazio Region, with a unique, recognisable style that brings out the distinctive character of the territory.",
@@ -768,7 +827,11 @@
             "assets/projects/mybestlazio/12.jpg",
             "assets/projects/mybestlazio/13.jpg",
             "assets/projects/mybestlazio/14.jpg",
-            "assets/projects/mybestlazio/15.jpg"
+            "assets/projects/mybestlazio/15.jpg",
+            "assets/projects/mybestlazio/16.jpg",
+            "assets/projects/mybestlazio/17.jpg",
+            "assets/projects/mybestlazio/18.jpg",
+            "assets/projects/mybestlazio/19.jpg"
           ]
         }
       ]
