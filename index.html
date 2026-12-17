@@ -668,11 +668,17 @@ document.querySelectorAll('.fr__row').forEach(r => { r.addEventListener('mouseen
   const data = await (window.__pj ||= fetch('/projects.json').then(r => r.json()));
   const byId = {};
   data.sections.forEach(sec => sec.projects.forEach(p => { if (p.frames && p.frames.length) byId[p.id] = p; }));
-  // fotogrammi della "GIF": fino a 3 immagini per progetto, alternando i progetti
-  C.forEach(c => {
-    const ps = c.p.map(id => byId[id]).filter(Boolean);
-    c.fr = [];
-    for (let k = 0; k < 3; k++) ps.forEach(p => { const fr = (p.cover ? p.frames.slice(p.cover).concat(p.frames.slice(0, p.cover)) : p.frames); if (fr[k]) c.fr.push({ src: '/' + fr[k].replace(/\/([^/]+)\.jpg$/, '/l/$1.webp'), name: p.name || p.id }); });
+  // fotogrammi della "GIF": scelti a mano (progetto#frame · gal:cartella/foto della galleria · soc:post social)
+  const SEL = [["caffe-meletti#6", "caffe-meletti#2", "castelmania#0", "shine-soap#1", "shine-soap#0", "shine-soap#4", "gizzi-fisioterapista#0", "gizzi-fisioterapista#2", "gizzi-fisioterapista#6", "panetta-bakery#2", "panetta-bakery#1", "panetta-bakery#0", "jay27-asd#0", "diemme-caffe-concorso#0", "sww-since-2018#0", "rumore-x-suburbiae#0", "rumore-x-suburbiae#5", "suburbi#0", "suburbi#9"], ["suburbiae-sito#2", "panetta-sito#1", "magno-sito#0", "magno-sito#1", "palandrani-technical#13", "aezine-sito#0", "workshok-sito#0", "surreo-sito#0", "panetta-sito#0", "surreo-sito#1", "panetta-sito#2", "magno-sito#2", "jay27-sito#0", "jay27-sito#1", "jay27-sito#2", "suburbi#12", "aezine#0", "aezine#1"], ["lagarock#0", "lagarock#1", "lagarock#2", "dont-kill-art-vol1#0", "dont-kill-art-vol1#1", "dont-kill-art-vol1#6", "soc:20", "soc:21", "soc:22", "soc:23", "soc:24", "soc:25", "soc:26", "soc:27", "soc:28"], ["etni-psichedelic#2", "render-architettura#5", "concept-12#0", "concept-13#0", "concept-14#0", "concept-15#0", "concept-16#0", "concept-17#0", "concept-18#0", "concept-19#0", "concept-20#0", "concept-21#0", "concept-22#0", "concept-08#0", "concept-09#0", "concept-06#0", "concept-01#0"], ["concept-06#0", "concept-08#0", "concept-09#0", "etni-psichedelic#0", "dyno-lamp#0", "helmix#0", "dum-md-drone#2", "dum-md-drone#0", "orikata#0", "orikata#3", "orikata#4", "concept-01#0", "concept-03#0", "concept-04#0", "concept-05#0", "concept-10#0", "concept-11#0", "suburbiae-3-edizione#0", "rumore-x-suburbiae#2"], ["gal:suburbiae-3/02", "gal:street/22", "gal:food/05", "gal:architecture/16", "gal:suburbiae-3/36", "gal:street/09", "gal:food/01", "gal:architecture/21", "gal:suburbiae-3/34", "gal:street/23", "gal:food/13", "gal:architecture/14", "gal:suburbiae-3/18", "gal:street/03", "gal:food/07", "gal:architecture/08", "gal:suburbiae-3/46", "gal:street/16", "gal:food/12", "gal:architecture/19", "gal:suburbiae-3/33", "gal:street/04", "gal:food/04", "gal:street/20"]];
+  const SOC = {"20": "GIZZI", "21": "GIZZI", "22": "Dai Monti Lepini al Mare", "23": "Dai Monti Lepini al Mare", "24": "Cercatore di sogni", "25": "Cercatore di sogni", "26": "SUBURBIÆ", "27": "SUBURBIÆ", "28": "SUBURBIÆ"};
+  const GAL = { architecture: 'Architettura', street: 'Street', food: 'Food', 'suburbiae-3': 'Suburbiæ 3ª ed.', 'suburbiae-2': 'Suburbiæ 2ª ed.', sww: 'SAAD Workshop Week', workshok: 'Workshok' };
+  C.forEach((c, i) => {
+    c.fr = SEL[i].map(k => {
+      if (k.startsWith('soc:')) return { src: '/assets/social/post-' + k.slice(4) + '.webp', name: SOC[k.slice(4)] };
+      if (k.startsWith('gal:')) { const [d, n] = k.slice(4).split('/'); return { src: '/assets/fotovideo/' + d + '/' + n + '.webp', name: GAL[d] || 'Photo & Film' }; }
+      const [id, ix] = k.split('#'), p = byId[id];
+      return p ? { src: '/' + p.frames[+ix].replace(/\/([^/]+)\.jpg$/, '/l/$1.webp'), name: p.name || p.id } : null;
+    }).filter(Boolean);
   });
   const esc = s => s.replace(/&/g, '&amp;');
   const im = f => `<div class="cq__im"><img class="base" src="${f.src}" alt=""><img class="sl" src="${f.src}" alt=""><img class="sl" src="${f.src}" alt=""></div>`;

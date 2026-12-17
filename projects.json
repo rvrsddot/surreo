@@ -5,6 +5,28 @@
       "title": "Graphic, Branding & Social",
       "projects": [
         {
+          "id": "dont-kill-art-vol1",
+          "name": "DON'T KILL ART — VOL. 1",
+          "type": "Project X",
+          "description": "Rassegna di mostre a Teramo, il 19 dicembre in via Nicola Palma, a ingresso gratuito, con Donna Mayla (Rock'n'Ink) e Anna Piera Di Silvestre (Gran Sesso sul Gran Sasso). Identità, locandina e serie di card social per la prima edizione.",
+          "description_en": "A group-show series in Teramo on 19 December in Via Nicola Palma, free entry, with Donna Mayla (Rock'n'Ink) and Anna Piera Di Silvestre (Gran Sesso sul Gran Sasso). Identity, poster and a series of social cards for the first edition.",
+          "tags": [
+            "Brand Identity",
+            "Graphic Design",
+            "Social Media",
+            "Exhibit Design"
+          ],
+          "frames": [
+            "assets/projects/dont-kill-art-vol1/01.jpg",
+            "assets/projects/dont-kill-art-vol1/02.jpg",
+            "assets/projects/dont-kill-art-vol1/03.jpg",
+            "assets/projects/dont-kill-art-vol1/04.jpg",
+            "assets/projects/dont-kill-art-vol1/05.jpg",
+            "assets/projects/dont-kill-art-vol1/06.jpg",
+            "assets/projects/dont-kill-art-vol1/07.jpg"
+          ]
+        },
+        {
           "id": "suburbi",
           "name": "SUBURBIÆ FEST",
           "type": "Project X",
@@ -27,7 +49,6 @@
             "assets/projects/suburbi/06.jpg",
             "assets/projects/suburbi/07.jpg",
             "assets/projects/suburbi/08.jpg",
-            "assets/projects/suburbi/09.jpg",
             "assets/projects/suburbi/10.jpg",
             "assets/projects/suburbi/11.jpg",
             "assets/projects/suburbi/12.jpg",
@@ -271,7 +292,6 @@
             "assets/projects/imuri-band/02.jpg",
             "assets/projects/imuri-band/03.jpg",
             "assets/projects/imuri-band/04.jpg",
-            "assets/projects/imuri-band/05.jpg",
             "assets/projects/imuri-band/06.jpg",
             "assets/projects/imuri-band/07.jpg",
             "assets/projects/imuri-band/08.jpg",
@@ -279,7 +299,6 @@
             "assets/projects/imuri-band/10.jpg",
             "assets/projects/imuri-band/11.jpg",
             "assets/projects/imuri-band/12.jpg",
-            "assets/projects/imuri-band/13.jpg",
             "assets/projects/imuri-band/14.jpg",
             "assets/projects/imuri-band/15.jpg"
           ]
@@ -510,7 +529,6 @@
           "frames": [
             "assets/projects/spd-ing/01.jpg",
             "assets/projects/spd-ing/02.jpg",
-            "assets/projects/spd-ing/03.jpg",
             "assets/projects/spd-ing/04.jpg",
             "assets/projects/spd-ing/05.jpg",
             "assets/projects/spd-ing/06.jpg",
@@ -519,10 +537,9 @@
             "assets/projects/spd-ing/09.jpg",
             "assets/projects/spd-ing/10.jpg",
             "assets/projects/spd-ing/11.jpg",
-            "assets/projects/spd-ing/12.jpg",
             "assets/projects/spd-ing/13.jpg"
           ],
-          "cover": 4
+          "cover": 3
         },
         {
           "id": "gizzi-illustration",
@@ -1195,6 +1212,171 @@
             "assets/projects/etni-psichedelic/09.jpg",
             "assets/projects/etni-psichedelic/10.jpg"
           ]
+        },
+        {
+          "id": "concept-12",
+          "name": "MINT PASTRY SHOP",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-12/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-13",
+          "name": "POP GALLERY",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-13/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-14",
+          "name": "CONCRETE ATELIER",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-14/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-15",
+          "name": "CONCRETE BAR",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-15/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-16",
+          "name": "LEATHER LOUNGE",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Industrial Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-16/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-17",
+          "name": "TIMBER PAVILION",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-17/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-18",
+          "name": "RED COTTAGE",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-18/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-19",
+          "name": "CONCRETE LIVING",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-19/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-20",
+          "name": "TERRAZZO LIVING",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-20/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-21",
+          "name": "GARDEN PAVILION",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-21/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-22",
+          "name": "GLASS GALLERY",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-22/01.jpg"
+          ]
         }
       ]
     },
@@ -1371,7 +1553,10 @@
             "assets/projects/magno-sito/03.jpg",
             "assets/projects/magno-sito/04.jpg",
             "assets/projects/magno-sito/05.jpg",
-            "assets/projects/magno-sito/06.jpg"
+            "assets/projects/magno-sito/06.jpg",
+            "assets/projects/magno-sito/07.jpg",
+            "assets/projects/magno-sito/08.jpg",
+            "assets/projects/magno-sito/09.jpg"
           ]
         },
         {
@@ -1392,7 +1577,10 @@
             "assets/projects/panetta-sito/02.jpg",
             "assets/projects/panetta-sito/03.jpg",
             "assets/projects/panetta-sito/04.jpg",
-            "assets/projects/panetta-sito/05.jpg"
+            "assets/projects/panetta-sito/05.jpg",
+            "assets/projects/panetta-sito/06.jpg",
+            "assets/projects/panetta-sito/07.jpg",
+            "assets/projects/panetta-sito/08.jpg"
           ]
         },
         {
@@ -1413,7 +1601,94 @@
             "assets/projects/suburbiae-sito/02.jpg",
             "assets/projects/suburbiae-sito/03.jpg",
             "assets/projects/suburbiae-sito/04.jpg",
-            "assets/projects/suburbiae-sito/05.jpg"
+            "assets/projects/suburbiae-sito/05.jpg",
+            "assets/projects/suburbiae-sito/06.jpg",
+            "assets/projects/suburbiae-sito/07.jpg",
+            "assets/projects/suburbiae-sito/08.jpg"
+          ]
+        },
+        {
+          "id": "surreo-sito",
+          "name": "Surreo — Sito",
+          "type": "Project",
+          "description": "Sito dello studio: home con titolo animato, scaffale dei progetti, Photo & Film, Drone, Lapidary e Workshok, in italiano e inglese. Online su surreostudio.com.",
+          "description_en": "The studio website: home with animated title, project shelf, Photo & Film, Drone, Lapidary and Workshok, in Italian and English. Live at surreostudio.com.",
+          "tags": [
+            "Website",
+            "Web Design",
+            "Motion",
+            "Brand Identity"
+          ],
+          "url": "https://surreostudio.com",
+          "frames": [
+            "assets/projects/surreo-sito/01.jpg",
+            "assets/projects/surreo-sito/02.jpg",
+            "assets/projects/surreo-sito/03.jpg",
+            "assets/projects/surreo-sito/04.jpg",
+            "assets/projects/surreo-sito/05.jpg",
+            "assets/projects/surreo-sito/06.jpg"
+          ]
+        },
+        {
+          "id": "workshok-sito",
+          "name": "Workshok — Sito",
+          "type": "Project",
+          "description": "Sito di Workshok, hub di workshop su design, grafica e architettura: edizioni, archivio, gallery e iscrizioni. Online su surreostudio.com/workshok.",
+          "description_en": "Website for Workshok, a workshop hub for design, graphics and architecture: editions, archive, gallery and sign-ups. Live at surreostudio.com/workshok.",
+          "tags": [
+            "Website",
+            "Web Design",
+            "Brand Identity"
+          ],
+          "url": "https://surreostudio.com/workshok/",
+          "frames": [
+            "assets/projects/workshok-sito/01.jpg",
+            "assets/projects/workshok-sito/02.jpg",
+            "assets/projects/workshok-sito/03.jpg",
+            "assets/projects/workshok-sito/04.jpg",
+            "assets/projects/workshok-sito/05.jpg"
+          ]
+        },
+        {
+          "id": "jay27-sito",
+          "name": "JAY27 — Sito",
+          "type": "Project",
+          "description": "Pagina dell’associazione JAY27 dentro il sito del Suburbiæ Fest: eventi, cosa facciamo, statuto e tesseramento. Online su suburbiaefest.com/jay27.",
+          "description_en": "The JAY27 association page inside the Suburbiæ Fest website: events, what we do, statute and membership. Live at suburbiaefest.com/jay27.",
+          "tags": [
+            "Website",
+            "Web Design",
+            "Graphic Design"
+          ],
+          "url": "https://suburbiaefest.com/jay27/",
+          "frames": [
+            "assets/projects/jay27-sito/01.jpg",
+            "assets/projects/jay27-sito/02.jpg",
+            "assets/projects/jay27-sito/03.jpg",
+            "assets/projects/jay27-sito/04.jpg",
+            "assets/projects/jay27-sito/05.jpg"
+          ]
+        },
+        {
+          "id": "aezine-sito",
+          "name": "Æ-Zine — Sito",
+          "type": "Project",
+          "description": "Pagina della fanzine del Suburbiæ Fest: subcultura, band e design, articoli filtrabili, microzine e gallery. Online su suburbiaefest.com/magazine.",
+          "description_en": "The Suburbiæ Fest fanzine page: subculture, bands and design, filterable articles, microzines and gallery. Live at suburbiaefest.com/magazine.",
+          "tags": [
+            "Website",
+            "Web Design",
+            "Editorial",
+            "Graphic Design"
+          ],
+          "url": "https://suburbiaefest.com/magazine/",
+          "frames": [
+            "assets/projects/aezine-sito/01.jpg",
+            "assets/projects/aezine-sito/02.jpg",
+            "assets/projects/aezine-sito/03.jpg",
+            "assets/projects/aezine-sito/04.jpg",
+            "assets/projects/aezine-sito/05.jpg",
+            "assets/projects/aezine-sito/06.jpg"
           ]
         }
       ]
