@@ -202,7 +202,15 @@ a{color:inherit;text-decoration:none}
 .pj__big{font:900 clamp(56px,11vw,190px)/.78 var(--sans);font-variation-settings:"wdth" 25,"opsz" 144;text-transform:uppercase;letter-spacing:-.01em}
 .pj__big sup{font:400 12px var(--mono);vertical-align:top;margin-left:8px;letter-spacing:0}
 .sf__key{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-end;max-width:640px}
-.sf__key span{display:flex;align-items:center;gap:7px}
+.sf__key span,.sf__key a{display:flex;align-items:center;gap:7px}
+.sf__key a{color:var(--k);text-decoration:none;padding:5px 9px;margin:-5px -9px;border:1px solid transparent;transition:border-color .25s,background .35s,color .25s}
+.sf__key a u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.sf__key a em{font-style:normal;display:inline-block;width:0;overflow:hidden;opacity:0;transform:translateX(-6px);transition:width .3s,opacity .3s,transform .3s}
+.sf__key a:hover{border-color:var(--k);background:var(--k);color:var(--w)}
+.sf__key a:hover i{border-color:var(--w)}
+.sf__key a:hover i.ink{background:var(--w)}
+.sf__key a:hover u{background-size:100% 1px}
+.sf__key a:hover em{width:1em;opacity:1;transform:none}
 .sf__key i{width:12px;height:12px;border:1px solid var(--k);background:var(--w)}
 .sf__key i.ink{background:var(--k)}
 .sf{display:flex;height:min(72vh,620px);margin:0 var(--pad);border-top:1px solid var(--k);border-bottom:1px solid var(--k)}
@@ -739,7 +747,7 @@ document.querySelectorAll('.fr__row').forEach(r => { r.addEventListener('mouseen
   data.sections.forEach((s, k) => catIx[s.id] = k);
   L.forEach(p => cnt[p.cat] = (cnt[p.cat] || 0) + 1);
   document.getElementById('sfKey').innerHTML = data.sections.filter(s => cnt[s.id])
-    .map(s => `<span><i class="${catIx[s.id] % 2 ? '' : 'ink'}"></i>${(EN && s.title_en) || s.title} · ${String(cnt[s.id]).padStart(2, '0')}</span>`).join('');
+    .map(s => `<a href="/progetti.html?cat=${s.id}"><i class="${catIx[s.id] % 2 ? '' : 'ink'}"></i><u>${(EN && s.title_en) || s.title}</u> · ${String(cnt[s.id]).padStart(2, '0')}<em>→</em></a>`).join('');
   const sf = document.getElementById('sf');
   const img = src => `<img class="base" data-src="${src}" alt=""><img class="sl" data-src="${src}" alt=""><img class="sl" data-src="${src}" alt="">`;
   const load = el => el && el.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });

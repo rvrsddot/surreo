@@ -27,6 +27,34 @@
           ]
         },
         {
+          "id": "palandrani-technical",
+          "name": "PALANDRANI STUDIO",
+          "type": "Project X",
+          "description": "Creazione di un'identità visiva moderna e professionale per uno studio di ingegneria, con logo, palette cromatica e materiali coordinati. Il design comunica precisione, innovazione e affidabilità.",
+          "description_en": "A modern, professional visual identity for an engineering firm, with logo, colour palette and coordinated materials. The design conveys precision, innovation and reliability.",
+          "tags": [
+            "Website",
+            "Brand Identity",
+            "Graphic Design"
+          ],
+          "frames": [
+            "assets/projects/palandrani-technical/01.jpg",
+            "assets/projects/palandrani-technical/02.jpg",
+            "assets/projects/palandrani-technical/03.jpg",
+            "assets/projects/palandrani-technical/04.jpg",
+            "assets/projects/palandrani-technical/05.jpg",
+            "assets/projects/palandrani-technical/06.jpg",
+            "assets/projects/palandrani-technical/07.jpg",
+            "assets/projects/palandrani-technical/08.jpg",
+            "assets/projects/palandrani-technical/09.jpg",
+            "assets/projects/palandrani-technical/10.jpg",
+            "assets/projects/palandrani-technical/11.jpg",
+            "assets/projects/palandrani-technical/12.jpg",
+            "assets/projects/palandrani-technical/13.jpg",
+            "assets/projects/palandrani-technical/14.jpg"
+          ]
+        },
+        {
           "id": "ymir-fafa-vini",
           "name": "YMIR — FAFÁ VINI",
           "type": "Project X",
@@ -76,6 +104,50 @@
           ]
         },
         {
+          "id": "caffe-design",
+          "name": "CAFFÈ DESIGN",
+          "type": "Project",
+          "description": "Shooting tematico per Caffè Design in stile surrealista.",
+          "description_en": "Themed surrealist photo shoot for Caffè Design.",
+          "tags": [
+            "Editing",
+            "Set Design",
+            "Photo"
+          ],
+          "frames": [
+            "assets/projects/caffe-design/01.jpg",
+            "assets/projects/caffe-design/02.jpg",
+            "assets/projects/caffe-design/03.jpg",
+            "assets/projects/caffe-design/04.jpg"
+          ]
+        },
+        {
+          "id": "shine-soap",
+          "name": "SHINE SOAP LAB",
+          "type": "Project X",
+          "description": "Un progetto visivo dal tono esoterico e simbolico, costruito su segni arcaici, palette profonde e tipografie evocative. L'identità comunica mistero e spiritualità con eleganza e coerenza contemporanea.",
+          "description_en": "A visual project with an esoteric, symbolic tone, built on archaic signs, deep palettes and evocative typography. The identity conveys mystery and spirituality with elegance and contemporary coherence.",
+          "tags": [
+            "Design Strategy",
+            "Social Media Graphic Content",
+            "Packaging Design",
+            "Graphic Design",
+            "Brand Identity",
+            "Logo Design"
+          ],
+          "frames": [
+            "assets/projects/shine-soap/01.jpg",
+            "assets/projects/shine-soap/02.jpg",
+            "assets/projects/shine-soap/03.jpg",
+            "assets/projects/shine-soap/04.jpg",
+            "assets/projects/shine-soap/05.jpg",
+            "assets/projects/shine-soap/06.jpg",
+            "assets/projects/shine-soap/07.jpg",
+            "assets/projects/shine-soap/08.jpg",
+            "assets/projects/shine-soap/09.jpg"
+          ]
+        },
+        {
           "id": "suburbi",
           "name": "SUBURBIÆ FEST",
           "type": "Project X",
@@ -103,8 +175,35 @@
             "assets/projects/suburbi/12.jpg",
             "assets/projects/suburbi/13.jpg",
             "assets/projects/suburbi/14.jpg",
-            "assets/projects/suburbi/15.jpg",
-            "assets/projects/suburbi/16.jpg"
+            "assets/projects/suburbi/15.jpg"
+          ]
+        },
+        {
+          "id": "rumore-x-suburbiae",
+          "name": "RUMORE X SUBURBIÆ",
+          "description": "Work in progress",
+          "frames": [
+            "assets/projects/rumore-x-suburbiae/01.jpg",
+            "assets/projects/rumore-x-suburbiae/02.jpg",
+            "assets/projects/rumore-x-suburbiae/03.jpg",
+            "assets/projects/rumore-x-suburbiae/04.jpg",
+            "assets/projects/rumore-x-suburbiae/05.jpg",
+            "assets/projects/rumore-x-suburbiae/06.jpg"
+          ]
+        },
+        {
+          "id": "suburbiae-3-edizione",
+          "name": "SUBURBIÆ 3ª EDIZIONE",
+          "description": "Work in progress",
+          "frames": [
+            "assets/projects/suburbiae-3-edizione/01.jpg",
+            "assets/projects/suburbiae-3-edizione/02.jpg",
+            "assets/projects/suburbiae-3-edizione/03.jpg",
+            "assets/projects/suburbiae-3-edizione/04.jpg",
+            "assets/projects/suburbiae-3-edizione/05.jpg",
+            "assets/projects/suburbiae-3-edizione/06.jpg",
+            "assets/projects/suburbiae-3-edizione/07.jpg",
+            "assets/projects/suburbiae-3-edizione/08.jpg"
           ]
         },
         {
@@ -159,49 +258,30 @@
           ]
         },
         {
-          "id": "caffe-design",
-          "name": "CAFFÈ DESIGN",
+          "id": "gizzi-fisioterapista",
+          "name": "F GIZZI FISIOTERAPIA",
           "type": "Project",
-          "description": "Shooting tematico per Caffè Design in stile surrealista.",
-          "description_en": "Themed surrealist photo shoot for Caffè Design.",
+          "description": "Identità visiva per fisioterapista dermatofunzionale.",
+          "description_en": "Visual identity for a dermatofunctional physiotherapist.",
           "tags": [
-            "Editing",
-            "Set Design",
-            "Photo"
-          ],
-          "frames": [
-            "assets/projects/caffe-design/01.jpg",
-            "assets/projects/caffe-design/02.jpg",
-            "assets/projects/caffe-design/03.jpg",
-            "assets/projects/caffe-design/04.jpg"
-          ]
-        },
-        {
-          "id": "palandrani-technical",
-          "name": "PALANDRANI STUDIO",
-          "type": "Project X",
-          "description": "Creazione di un'identità visiva moderna e professionale per uno studio di ingegneria, con logo, palette cromatica e materiali coordinati. Il design comunica precisione, innovazione e affidabilità.",
-          "description_en": "A modern, professional visual identity for an engineering firm, with logo, colour palette and coordinated materials. The design conveys precision, innovation and reliability.",
-          "tags": [
-            "Website",
             "Brand Identity",
-            "Graphic Design"
+            "Meta Ads",
+            "Social Media Strategy",
+            "Illustration Design",
+            "Photo & Video"
           ],
           "frames": [
-            "assets/projects/palandrani-technical/01.jpg",
-            "assets/projects/palandrani-technical/02.jpg",
-            "assets/projects/palandrani-technical/03.jpg",
-            "assets/projects/palandrani-technical/04.jpg",
-            "assets/projects/palandrani-technical/05.jpg",
-            "assets/projects/palandrani-technical/06.jpg",
-            "assets/projects/palandrani-technical/07.jpg",
-            "assets/projects/palandrani-technical/08.jpg",
-            "assets/projects/palandrani-technical/09.jpg",
-            "assets/projects/palandrani-technical/10.jpg",
-            "assets/projects/palandrani-technical/11.jpg",
-            "assets/projects/palandrani-technical/12.jpg",
-            "assets/projects/palandrani-technical/13.jpg",
-            "assets/projects/palandrani-technical/14.jpg"
+            "assets/projects/gizzi-fisioterapista/01.jpg",
+            "assets/projects/gizzi-fisioterapista/02.jpg",
+            "assets/projects/gizzi-fisioterapista/03.jpg",
+            "assets/projects/gizzi-fisioterapista/04.jpg",
+            "assets/projects/gizzi-fisioterapista/05.jpg",
+            "assets/projects/gizzi-fisioterapista/06.jpg",
+            "assets/projects/gizzi-fisioterapista/07.jpg",
+            "assets/projects/gizzi-fisioterapista/08.jpg",
+            "assets/projects/gizzi-fisioterapista/09.jpg",
+            "assets/projects/gizzi-fisioterapista/10.jpg",
+            "assets/projects/gizzi-fisioterapista/11.jpg"
           ]
         },
         {
@@ -221,28 +301,6 @@
             "assets/projects/lagarock/10.jpg",
             "assets/projects/lagarock/11.jpg",
             "assets/projects/lagarock/12.jpg"
-          ]
-        },
-        {
-          "id": "rumore-x-suburbiae",
-          "name": "RUMORE X SUBURBIÆ",
-          "description": "Work in progress",
-          "frames": [
-            "assets/projects/rumore-x-suburbiae/01.jpg",
-            "assets/projects/rumore-x-suburbiae/02.jpg",
-            "assets/projects/rumore-x-suburbiae/03.jpg",
-            "assets/projects/rumore-x-suburbiae/04.jpg",
-            "assets/projects/rumore-x-suburbiae/05.jpg",
-            "assets/projects/rumore-x-suburbiae/06.jpg"
-          ]
-        },
-        {
-          "id": "suburbiae-3-edizione",
-          "name": "SUBURBIÆ 3ª EDIZIONE",
-          "description": "Work in progress",
-          "frames": [
-            "assets/projects/suburbiae-3-edizione/01.jpg",
-            "assets/projects/suburbiae-3-edizione/02.jpg"
           ]
         },
         {
@@ -623,33 +681,6 @@
           ]
         },
         {
-          "id": "gizzi-fisioterapista",
-          "name": "F GIZZI FISIOTERAPIA",
-          "type": "Project",
-          "description": "Identità visiva per fisioterapista dermatofunzionale.",
-          "description_en": "Visual identity for a dermatofunctional physiotherapist.",
-          "tags": [
-            "Brand Identity",
-            "Meta Ads",
-            "Social Media Strategy",
-            "Illustration Design",
-            "Photo & Video"
-          ],
-          "frames": [
-            "assets/projects/gizzi-fisioterapista/01.jpg",
-            "assets/projects/gizzi-fisioterapista/02.jpg",
-            "assets/projects/gizzi-fisioterapista/03.jpg",
-            "assets/projects/gizzi-fisioterapista/04.jpg",
-            "assets/projects/gizzi-fisioterapista/05.jpg",
-            "assets/projects/gizzi-fisioterapista/06.jpg",
-            "assets/projects/gizzi-fisioterapista/07.jpg",
-            "assets/projects/gizzi-fisioterapista/08.jpg",
-            "assets/projects/gizzi-fisioterapista/09.jpg",
-            "assets/projects/gizzi-fisioterapista/10.jpg",
-            "assets/projects/gizzi-fisioterapista/11.jpg"
-          ]
-        },
-        {
           "id": "handmade",
           "name": "B-HANDMADE",
           "type": "Project X",
@@ -676,32 +707,6 @@
             "assets/projects/handmade/12.jpg",
             "assets/projects/handmade/13.jpg",
             "assets/projects/handmade/14.jpg"
-          ]
-        },
-        {
-          "id": "shine-soap",
-          "name": "SHINE SOAP LAB",
-          "type": "Project X",
-          "description": "Un progetto visivo dal tono esoterico e simbolico, costruito su segni arcaici, palette profonde e tipografie evocative. L'identità comunica mistero e spiritualità con eleganza e coerenza contemporanea.",
-          "description_en": "A visual project with an esoteric, symbolic tone, built on archaic signs, deep palettes and evocative typography. The identity conveys mystery and spirituality with elegance and contemporary coherence.",
-          "tags": [
-            "Design Strategy",
-            "Social Media Graphic Content",
-            "Packaging Design",
-            "Graphic Design",
-            "Brand Identity",
-            "Logo Design"
-          ],
-          "frames": [
-            "assets/projects/shine-soap/01.jpg",
-            "assets/projects/shine-soap/02.jpg",
-            "assets/projects/shine-soap/03.jpg",
-            "assets/projects/shine-soap/04.jpg",
-            "assets/projects/shine-soap/05.jpg",
-            "assets/projects/shine-soap/06.jpg",
-            "assets/projects/shine-soap/07.jpg",
-            "assets/projects/shine-soap/08.jpg",
-            "assets/projects/shine-soap/09.jpg"
           ]
         },
         {
@@ -842,6 +847,66 @@
       "title_en": "Projects & Concepts",
       "projects": [
         {
+          "id": "concept-15",
+          "name": "CONCRETE BAR",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-15/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-17",
+          "name": "TIMBER PAVILION",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-17/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-19",
+          "name": "CONCRETE LIVING",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-19/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-20",
+          "name": "TERRAZZO LIVING",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-20/01.jpg"
+          ]
+        },
+        {
           "id": "concept-09",
           "name": "POUF SET",
           "type": "Indie Project",
@@ -867,6 +932,36 @@
           ],
           "frames": [
             "assets/projects/concept-08/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-22",
+          "name": "GLASS GALLERY",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-22/01.jpg"
+          ]
+        },
+        {
+          "id": "concept-21",
+          "name": "GARDEN PAVILION",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Interior Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-21/01.jpg"
           ]
         },
         {
@@ -912,24 +1007,6 @@
           ],
           "frames": [
             "assets/projects/dyno-lamp/01.jpg"
-          ]
-        },
-        {
-          "id": "helmix",
-          "name": "HELMIX",
-          "type": "Casco per ciclismo in ambiente urbano",
-          "type_en": "Urban cycling helmet",
-          "description": "Il casco ha una calotta esterna con struttura parametrica. Presenta delle luci di direzione integrate che si attivano con il movimento della testa e altre funzioni smart.",
-          "description_en": "The helmet has an outer shell with a parametric structure. It features integrated direction lights that switch on with head movement, plus other smart functions.",
-          "tags": [
-            "Parametric Design",
-            "Smart Product",
-            "Industrial Design",
-            "3D Model",
-            "Rendering"
-          ],
-          "frames": [
-            "assets/projects/helmix/01.jpg"
           ]
         },
         {
@@ -1065,6 +1142,24 @@
             "assets/projects/intime/08.jpg",
             "assets/projects/intime/09.jpg",
             "assets/projects/intime/10.jpg"
+          ]
+        },
+        {
+          "id": "helmix",
+          "name": "HELMIX",
+          "type": "Casco per ciclismo in ambiente urbano",
+          "type_en": "Urban cycling helmet",
+          "description": "Il casco ha una calotta esterna con struttura parametrica. Presenta delle luci di direzione integrate che si attivano con il movimento della testa e altre funzioni smart.",
+          "description_en": "The helmet has an outer shell with a parametric structure. It features integrated direction lights that switch on with head movement, plus other smart functions.",
+          "tags": [
+            "Parametric Design",
+            "Smart Product",
+            "Industrial Design",
+            "3D Model",
+            "Rendering"
+          ],
+          "frames": [
+            "assets/projects/helmix/01.jpg"
           ]
         },
         {
@@ -1253,6 +1348,21 @@
           ]
         },
         {
+          "id": "concept-16",
+          "name": "LEATHER LOUNGE",
+          "type": "Project",
+          "description": "Random concepting.",
+          "description_en": "Random concepting.",
+          "tags": [
+            "Industrial Design Concepting",
+            "Rendering",
+            "AI Concepting"
+          ],
+          "frames": [
+            "assets/projects/concept-16/01.jpg"
+          ]
+        },
+        {
           "id": "etni-psichedelic",
           "name": "ETNIÆ & PSICHÆ",
           "type": "Contest",
@@ -1322,51 +1432,6 @@
           ]
         },
         {
-          "id": "concept-15",
-          "name": "CONCRETE BAR",
-          "type": "Project",
-          "description": "Random concepting.",
-          "description_en": "Random concepting.",
-          "tags": [
-            "Interior Design Concepting",
-            "Rendering",
-            "AI Concepting"
-          ],
-          "frames": [
-            "assets/projects/concept-15/01.jpg"
-          ]
-        },
-        {
-          "id": "concept-16",
-          "name": "LEATHER LOUNGE",
-          "type": "Project",
-          "description": "Random concepting.",
-          "description_en": "Random concepting.",
-          "tags": [
-            "Industrial Design Concepting",
-            "Rendering",
-            "AI Concepting"
-          ],
-          "frames": [
-            "assets/projects/concept-16/01.jpg"
-          ]
-        },
-        {
-          "id": "concept-17",
-          "name": "TIMBER PAVILION",
-          "type": "Project",
-          "description": "Random concepting.",
-          "description_en": "Random concepting.",
-          "tags": [
-            "Interior Design Concepting",
-            "Rendering",
-            "AI Concepting"
-          ],
-          "frames": [
-            "assets/projects/concept-17/01.jpg"
-          ]
-        },
-        {
           "id": "concept-18",
           "name": "RED COTTAGE",
           "type": "Project",
@@ -1379,66 +1444,6 @@
           ],
           "frames": [
             "assets/projects/concept-18/01.jpg"
-          ]
-        },
-        {
-          "id": "concept-19",
-          "name": "CONCRETE LIVING",
-          "type": "Project",
-          "description": "Random concepting.",
-          "description_en": "Random concepting.",
-          "tags": [
-            "Interior Design Concepting",
-            "Rendering",
-            "AI Concepting"
-          ],
-          "frames": [
-            "assets/projects/concept-19/01.jpg"
-          ]
-        },
-        {
-          "id": "concept-20",
-          "name": "TERRAZZO LIVING",
-          "type": "Project",
-          "description": "Random concepting.",
-          "description_en": "Random concepting.",
-          "tags": [
-            "Interior Design Concepting",
-            "Rendering",
-            "AI Concepting"
-          ],
-          "frames": [
-            "assets/projects/concept-20/01.jpg"
-          ]
-        },
-        {
-          "id": "concept-21",
-          "name": "GARDEN PAVILION",
-          "type": "Project",
-          "description": "Random concepting.",
-          "description_en": "Random concepting.",
-          "tags": [
-            "Interior Design Concepting",
-            "Rendering",
-            "AI Concepting"
-          ],
-          "frames": [
-            "assets/projects/concept-21/01.jpg"
-          ]
-        },
-        {
-          "id": "concept-22",
-          "name": "GLASS GALLERY",
-          "type": "Project",
-          "description": "Random concepting.",
-          "description_en": "Random concepting.",
-          "tags": [
-            "Interior Design Concepting",
-            "Rendering",
-            "AI Concepting"
-          ],
-          "frames": [
-            "assets/projects/concept-22/01.jpg"
           ]
         }
       ]
@@ -1620,31 +1625,31 @@
             "assets/projects/magno-sito/07.jpg",
             "assets/projects/magno-sito/08.jpg",
             "assets/projects/magno-sito/09.jpg"
-          ]
+          ],
+          "preview": 4
         },
         {
-          "id": "panetta-sito",
-          "name": "Panetta Bakery",
+          "id": "surreo-sito",
+          "name": "Surreo — Sito",
           "type": "Project",
-          "description": "Sito web per Panetta Bakery e il Panificio di Cerchiara a Colledara: hero a tessere animate, menu asporto, servizi e catering, con una versione mobile a parte pensata come un sacchetto del pane. Online su panettabakery.com.",
-          "description_en": "Website for Panetta Bakery and Panificio di Cerchiara in Colledara: animated tile hero, takeaway menu, services and catering, with a separate mobile version designed like a bread bag. Live at panettabakery.com.",
+          "description": "Sito dello studio: home con titolo animato, scaffale dei progetti, Photo & Film, Drone, Lapidary e Workshok, in italiano e inglese. Online su surreostudio.com.",
+          "description_en": "The studio website: home with animated title, project shelf, Photo & Film, Drone, Lapidary and Workshok, in Italian and English. Live at surreostudio.com.",
           "tags": [
             "Website",
             "Web Design",
             "Motion",
             "Brand Identity"
           ],
-          "url": "https://panettabakery.com",
+          "url": "https://surreostudio.com",
           "frames": [
-            "assets/projects/panetta-sito/01.jpg",
-            "assets/projects/panetta-sito/02.jpg",
-            "assets/projects/panetta-sito/03.jpg",
-            "assets/projects/panetta-sito/04.jpg",
-            "assets/projects/panetta-sito/05.jpg",
-            "assets/projects/panetta-sito/06.jpg",
-            "assets/projects/panetta-sito/07.jpg",
-            "assets/projects/panetta-sito/08.jpg"
-          ]
+            "assets/projects/surreo-sito/01.jpg",
+            "assets/projects/surreo-sito/02.jpg",
+            "assets/projects/surreo-sito/03.jpg",
+            "assets/projects/surreo-sito/04.jpg",
+            "assets/projects/surreo-sito/05.jpg",
+            "assets/projects/surreo-sito/06.jpg"
+          ],
+          "preview": 4
         },
         {
           "id": "suburbiae-sito",
@@ -1668,29 +1673,8 @@
             "assets/projects/suburbiae-sito/06.jpg",
             "assets/projects/suburbiae-sito/07.jpg",
             "assets/projects/suburbiae-sito/08.jpg"
-          ]
-        },
-        {
-          "id": "surreo-sito",
-          "name": "Surreo — Sito",
-          "type": "Project",
-          "description": "Sito dello studio: home con titolo animato, scaffale dei progetti, Photo & Film, Drone, Lapidary e Workshok, in italiano e inglese. Online su surreostudio.com.",
-          "description_en": "The studio website: home with animated title, project shelf, Photo & Film, Drone, Lapidary and Workshok, in Italian and English. Live at surreostudio.com.",
-          "tags": [
-            "Website",
-            "Web Design",
-            "Motion",
-            "Brand Identity"
           ],
-          "url": "https://surreostudio.com",
-          "frames": [
-            "assets/projects/surreo-sito/01.jpg",
-            "assets/projects/surreo-sito/02.jpg",
-            "assets/projects/surreo-sito/03.jpg",
-            "assets/projects/surreo-sito/04.jpg",
-            "assets/projects/surreo-sito/05.jpg",
-            "assets/projects/surreo-sito/06.jpg"
-          ]
+          "preview": 3
         },
         {
           "id": "workshok-sito",
@@ -1710,7 +1694,8 @@
             "assets/projects/workshok-sito/03.jpg",
             "assets/projects/workshok-sito/04.jpg",
             "assets/projects/workshok-sito/05.jpg"
-          ]
+          ],
+          "preview": 1
         },
         {
           "id": "jay27-sito",
@@ -1730,7 +1715,8 @@
             "assets/projects/jay27-sito/03.jpg",
             "assets/projects/jay27-sito/04.jpg",
             "assets/projects/jay27-sito/05.jpg"
-          ]
+          ],
+          "preview": 1
         },
         {
           "id": "aezine-sito",
@@ -1752,7 +1738,33 @@
             "assets/projects/aezine-sito/04.jpg",
             "assets/projects/aezine-sito/05.jpg",
             "assets/projects/aezine-sito/06.jpg"
-          ]
+          ],
+          "preview": 3
+        },
+        {
+          "id": "panetta-sito",
+          "name": "Panetta Bakery",
+          "type": "Project",
+          "description": "Sito web per Panetta Bakery e il Panificio di Cerchiara a Colledara: hero a tessere animate, menu asporto, servizi e catering, con una versione mobile a parte pensata come un sacchetto del pane. Online su panettabakery.com.",
+          "description_en": "Website for Panetta Bakery and Panificio di Cerchiara in Colledara: animated tile hero, takeaway menu, services and catering, with a separate mobile version designed like a bread bag. Live at panettabakery.com.",
+          "tags": [
+            "Website",
+            "Web Design",
+            "Motion",
+            "Brand Identity"
+          ],
+          "url": "https://panettabakery.com",
+          "frames": [
+            "assets/projects/panetta-sito/01.jpg",
+            "assets/projects/panetta-sito/02.jpg",
+            "assets/projects/panetta-sito/03.jpg",
+            "assets/projects/panetta-sito/04.jpg",
+            "assets/projects/panetta-sito/05.jpg",
+            "assets/projects/panetta-sito/06.jpg",
+            "assets/projects/panetta-sito/07.jpg",
+            "assets/projects/panetta-sito/08.jpg"
+          ],
+          "preview": 1
         }
       ]
     }

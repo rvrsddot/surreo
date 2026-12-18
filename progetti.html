@@ -117,6 +117,74 @@
   .sd__main{aspect-ratio:1}
   .sd__th{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+
+/* ===== PROGETTI v3: fondo nero, hero nuova, tasti quadrati con animazione, gruppi + "mostra altri" ===== */
+body{background:#0b0b0b}
+main.light,.sd,.fl{--w:#0b0b0b;--k:#f4f4f0;--g:#8d8d88;background:#0b0b0b;color:#f4f4f0}
+.ph__side,.ix__s{display:none}
+.cut{display:none!important}
+/* bottone quadrato: riempimento che sale dal basso */
+.fl__v .chip,.more{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--k);border-radius:0;background:none;color:var(--k);cursor:pointer;font:500 clamp(14px,1.15vw,17px)/1 var(--sans);font-variation-settings:"wdth" 62,"opsz" 24;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;transition:color .3s}
+.fl__v .chip::before,.more::before{content:"";position:absolute;inset:0;background:var(--k);transform:translateY(101%);transition:transform .42s var(--ease);z-index:-1}
+.fl__v .chip:hover,.more:hover,.fl__v .chip[aria-pressed="true"]{color:var(--w);background:none}
+.fl__v .chip:hover::before,.more:hover::before,.fl__v .chip[aria-pressed="true"]::before{transform:none}
+/* tasti categoria */
+.fl__c .chip{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--k);border-radius:0;background:none;color:var(--k);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;cursor:pointer;white-space:nowrap;font:500 clamp(15px,1.3vw,20px)/1 var(--sans);font-variation-settings:"wdth" 60,"opsz" 24;text-transform:uppercase;letter-spacing:.02em;transition:color .3s}
+.fl__c .chip::before{content:"";position:absolute;inset:0;background:var(--k);transform:translateY(101%);transition:transform .42s var(--ease);z-index:-2}
+.fl__c .chip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,11,.88),rgba(11,11,11,.3));opacity:0;transition:opacity .35s;z-index:-1}
+.fl__c .chip>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;opacity:0;transform:scale(1.2);filter:grayscale(1) contrast(1.1);transition:opacity .35s,transform .8s var(--ease),filter .4s;z-index:-3}
+.fl__c .chip:hover>img{opacity:1;transform:none}
+.fl__c .chip:hover::after{opacity:1}
+.fl__c .chip[aria-pressed="true"]{background:none;color:var(--w)}
+.fl__c .chip[aria-pressed="true"]::before{transform:none}
+.fl__c .chip[aria-pressed="true"]>img,.fl__c .chip[aria-pressed="true"]::after{opacity:0}
+.fl__c .chip>span{display:block;font:inherit;transition:transform .35s var(--ease)}
+.fl__c .chip:hover>span{transform:translateX(4px)}
+.fl__c .chip b{position:absolute;top:9px;right:11px;margin:0;font:400 11px/1 var(--mono);opacity:.7}
+/* gruppi per categoria e "mostra altri" (vista Tutti) */
+.gh{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;padding:34px 0 12px;border-bottom:1px solid var(--k)}
+.gh b{font:800 clamp(24px,2.8vw,44px)/1 var(--sans);font-variation-settings:"wdth" 62,"opsz" 48;text-transform:uppercase}
+.gh__n{margin-left:auto}
+.gm{grid-column:1/-1;display:flex;padding:18px 0 6px}
+.gr .gm{justify-content:center}
+.more{min-width:min(100%,300px);height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.more i{font:400 11px/1 var(--mono);font-style:normal;opacity:.7;letter-spacing:.04em}
+.more em{font-style:normal;transition:transform .3s var(--ease)}.more:hover em{transform:translateY(3px)}
+.rev{animation:rev .6s var(--ease) backwards;animation-delay:calc(var(--d,0) * 45ms)}
+@keyframes rev{from{opacity:0;transform:translateY(22px)}}
+/* titolo animato */
+.ph__t .ch{display:inline-block;animation:chUp .95s var(--ease) backwards,chW 9s linear infinite;animation-delay:calc(var(--i) * 60ms),calc(2.6s + var(--i) * 120ms);transition:transform .35s var(--ease)}
+.ph__t .ch:hover{transform:translateY(-4%);color:transparent;-webkit-text-stroke:max(2px,.012em) var(--k)}
+@keyframes chUp{from{transform:translateY(55%) skewY(6deg);opacity:0}}
+@keyframes chW{0%,9%,100%{color:var(--k);-webkit-text-stroke:0 transparent}4.5%{color:transparent;-webkit-text-stroke:max(2px,.012em) var(--k)}}
+@media (prefers-reduced-motion:reduce){.ph__t .ch{animation:none}.rev{animation:none}}
+@media (min-width:701px){
+  .ph{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding-left:var(--pad);padding-right:var(--pad);padding-bottom:26px}
+  .ph__meta{display:flex!important;justify-content:space-between;gap:16px;white-space:nowrap;grid-column:1/13;padding:0 0 12px;margin:0;border-bottom:1px solid var(--k)}
+  .ph__meta>*{grid-column:auto!important;text-align:left}.ph__meta>:last-child{text-align:right}
+  .ph__t{grid-column:1/9;margin:clamp(26px,3.4vw,52px) 0 0;align-self:end}
+  .ph__sub{display:none}
+  .ph__side{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;grid-column:9/13;margin-top:clamp(26px,3.4vw,52px);padding-bottom:.4em}
+  .ph__n{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid var(--k);padding-top:10px}
+  .ph__n b{font:800 clamp(64px,8.6vw,150px)/.78 var(--sans);font-variation-settings:"wdth" 70,"opsz" 144;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ph__n span{text-align:right;line-height:1.5}
+  .ph__side p{font:300 clamp(16px,1.3vw,20px)/1.3 var(--sans);max-width:30ch;text-wrap:balance}
+  .ph__side .mono{color:var(--g)}
+  .fl{flex-wrap:nowrap;align-items:stretch;padding-top:66px!important;padding-bottom:12px!important;gap:14px}
+  .fl__c{flex:1;min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .fl__c::-webkit-scrollbar{display:none}
+  .fl__c .chip{flex:1 1 auto;min-height:clamp(78px,6.6vw,100px);padding:10px clamp(12px,1.2vw,18px) 12px}
+  .fl__v{flex-direction:column;justify-content:stretch}
+  .fl__v .chip{flex:1;padding:6px 20px}
+  .ix__r{align-items:center;padding:10px 0}
+  .ix__t{grid-column:2/7}.ix__c{grid-column:7/9}.ix__d,.ix__a{display:none}
+  .ix__s{display:flex;grid-column:9/13;gap:6px;justify-content:flex-end}
+  .ix__s i{display:block;width:clamp(46px,5.4vw,80px);aspect-ratio:1;background:#222;overflow:hidden}
+  .ix__s img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s,transform .6s}
+  .ix__r:hover .ix__s img{filter:none}
+  .ix__r:hover .ix__s i:nth-child(2n) img{transform:scale(1.1)}
+}
+@media (max-width:700px){.fl__c .chip{min-height:54px;padding:8px 12px;flex:none}.fl__c .chip>img{display:none}.gh{padding-top:24px}}
 </style>
 </head>
 <body data-page="progetti">
@@ -126,14 +194,19 @@
     <div class="g ph__meta mono"><span>Surreo · Index</span><span>Showcase · Video · Motion · Website</span><span>Ed. 2026</span><span id="cnt">—</span></div>
     <h1 class="ph__t disp gl" data-t="Projects" data-fit="320">Projects</h1>
     <div class="g ph__sub"><p class="dec" data-en="Every project, from identity to space, from website to film.">Ogni progetto, dall’identità allo spazio, dal sito al film.</p><span class="r mono" data-en="Click a project to open its sheet">Clicca un progetto per aprire la scheda</span></div>
+    <div class="ph__side">
+      <div class="ph__n"><b class="disp" id="hN">000</b><span class="mono"><span id="hL">progetti</span><br><i style="font-style:normal;color:var(--g)" id="hC"></i></span></div>
+      <p data-en="Every project, from identity to space, from website to film.">Ogni progetto, dall’identità allo spazio, dal sito al film.</p>
+      <span class="mono" data-en="Hover a project to see its photos · click to open its sheet">Passa su un progetto per vederne le foto · clicca per aprire la scheda</span>
+    </div>
   </section>
 
   <div class="fl" id="fl">
     <div class="fl__c" id="cats"></div>
-    <div class="fl__v"><button class="chip" data-v="ix" aria-pressed="true" data-en="Index">Indice</button><button class="chip" data-v="gr" aria-pressed="false" data-en="Grid">Griglia</button></div>
+    <div class="fl__v"><button class="chip" data-v="ix" aria-pressed="false" data-en="Index">Indice</button><button class="chip" data-v="gr" aria-pressed="true" data-en="Grid">Griglia</button></div>
   </div>
 
-  <section id="list">
+  <section id="list" class="is-grid">
     <div class="ix" id="ix"></div>
     <div class="gr" id="gr"></div>
   </section>
@@ -184,8 +257,10 @@
     L.push({ id: p.id, name: p.name || p.id, type: p.type || '', cat: s.id, catT: (EN && s.title_en) || s.title,
       desc: (EN && p.description_en) || p.description || '', tags: p.tags || [],
       frames: (p.cover ? p.frames.slice(p.cover).concat(p.frames.slice(0, p.cover)) : p.frames).map(f => '/' + f), thumbs: (p.cover ? p.frames.slice(p.cover).concat(p.frames.slice(0, p.cover)) : p.frames).map(f => '/' + f.replace(/\/([^/]+)\.jpg$/, '/m/$1.webp')),
-      vid: beside[p.id] && beside[p.id][0] });
+      pv: p.preview || 0, vid: beside[p.id] && beside[p.id][0] });
   }));
+  const h1 = document.querySelector('.ph__t');
+  if (h1) { h1.setAttribute('aria-label', h1.textContent.trim()); h1.innerHTML = [...h1.textContent.trim()].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join(''); window.bnFit && window.bnFit(); }
   const pad = n => String(n).padStart(3, '0');
   document.getElementById('cnt').textContent = pad(L.length) + (EN ? ' projects' : ' progetti');
 
@@ -197,25 +272,64 @@
   ix.innerHTML = L.map((p, i) => `<a class="ix__r" href="?p=${p.id}" data-i="${i}" data-c="${p.cat}">
     <span class="ix__k mono">${pad(i + 1)}</span><b class="ix__t">${p.name}</b><span class="ix__c mono">${p.catT}</span>
     <span class="ix__d mono">${p.tags.slice(0, 3).join(' · ')}</span><span class="ix__a mono">↗</span>
-    <span class="ix__m">${gi(p.thumbs[0], 'bw', '64px')}</span></a>`).join('');
-  gr.innerHTML = L.map((p, i) => `<a class="gc" href="?p=${p.id}" data-i="${i}" data-c="${p.cat}" data-gk>${gi(p.thumbs[0])}
+    <span class="ix__m">${gi(p.thumbs[p.pv], 'bw', '64px')}</span>
+    <span class="ix__s">${p.frames.slice(p.pv).concat(p.frames.slice(0, p.pv)).slice(0, 4).map(f => `<i><img loading="lazy" src="${f.replace(/\/([^/]+)\.jpg$/, '/t/$1.jpg')}" alt=""></i>`).join('')}</span></a>`).join('');
+  gr.innerHTML = L.map((p, i) => `<a class="gc" href="?p=${p.id}" data-i="${i}" data-c="${p.cat}" data-gk>${gi(p.thumbs[p.pv])}
     <div class="gc__l"><b>${p.name}</b><span class="mono">${pad(i + 1)}</span></div></a>`).join('');
   ix.querySelectorAll('.ix__r').forEach(window.bnScan);
   gr.querySelectorAll('.gc').forEach(c => c.addEventListener('mouseenter', () => kick(c.querySelector('.gi'))));
 
+  /* gruppi per categoria + "mostra altri" (solo vista Tutti) */
+  const LIM = 8, STEP = 8, shown = {}, tot = {}, rank = [];
+  L.forEach((p, i) => { tot[p.cat] = tot[p.cat] || 0; rank[i] = tot[p.cat]++; });
+  Object.keys(tot).forEach(c => shown[c] = LIM);
+  const secs = data.sections.filter(s => tot[s.id]);
+  [ix, gr].forEach(box => secs.forEach((s, k) => {
+    const items = [...box.children].filter(e => e.dataset.c === s.id);
+    const h = document.createElement('div'); h.className = 'gh'; h.dataset.c = s.id;
+    h.innerHTML = `<span class="mono">${String(k + 1).padStart(2, '0')}</span><b>${(EN && s.title_en) || s.title}</b><span class="mono gh__n"></span>`;
+    items[0].before(h);
+    const m = document.createElement('div'); m.className = 'gm'; m.dataset.c = s.id;
+    m.innerHTML = `<button class="more" type="button"><span>${EN ? 'Show more' : 'Mostra altri'}</span><i></i><em>↓</em></button>`;
+    items[items.length - 1].after(m);
+  }));
+  const ixr = [...ix.querySelectorAll('.ix__r')], grr = [...gr.querySelectorAll('.gc')];
+  let filter = 'all';
+  const updCuts = (anim) => {
+    const all = filter === 'all';
+    L.forEach((p, i) => [ixr[i], grr[i]].forEach(el => {
+      const was = el.classList.contains('cut'), hide = all && rank[i] >= shown[p.cat];
+      el.classList.toggle('cut', hide);
+      if (anim && was && !hide) { el.classList.add('rev'); el.style.setProperty('--d', rank[i] - (shown[p.cat] - STEP)); setTimeout(() => el.classList.remove('rev'), 1400); }
+    }));
+    document.querySelectorAll('.gh, .gm').forEach(el => {
+      const c = el.dataset.c, left = tot[c] - shown[c];
+      if (el.classList.contains('gh')) { el.classList.toggle('out', !all); el.querySelector('.gh__n').textContent = String(Math.min(shown[c], tot[c])).padStart(2, '0') + ' / ' + String(tot[c]).padStart(2, '0'); }
+      else { el.classList.toggle('out', !all || left <= 0); el.querySelector('i').textContent = '+' + Math.min(STEP, Math.max(left, 0)) + ' · ' + (EN ? 'left ' : 'restano ') + Math.max(left, 0); }
+    });
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const c = b.parentElement.dataset.c; shown[c] += STEP; updCuts(true); });
+
   /* filtri */
   const cats = document.getElementById('cats'); const cnt = {};
   L.forEach(p => cnt[p.cat] = (cnt[p.cat] || 0) + 1);
-  cats.innerHTML = `<button class="chip" data-c="all" aria-pressed="true">${EN ? 'All' : 'Tutti'}<b>${L.length}</b></button>` +
-    data.sections.filter(s => cnt[s.id]).map(s => `<button class="chip" data-c="${s.id}" aria-pressed="false">${(EN && s.title_en) || s.title}<b>${cnt[s.id]}</b></button>`).join('');
-  let filter = 'all';
+  const tt = p => p.frames[p.pv].replace(/\/([^/]+)\.jpg$/, '/t/$1.jpg');
+  const cov = id => { const p = id === 'all' ? L[0] : L.find(x => x.cat === id); return p ? `<img src="${tt(p)}" alt="" loading="lazy">` : ''; };
+  cats.innerHTML = `<button class="chip" data-c="all" aria-pressed="true">${cov('all')}<span>${EN ? 'All' : 'Tutti'}</span><b>${L.length}</b></button>` +
+    data.sections.filter(s => cnt[s.id]).map(s => `<button class="chip" data-c="${s.id}" aria-pressed="false">${cov(s.id)}<span>${(EN && s.title_en) || s.title}</span><b>${cnt[s.id]}</b></button>`).join('');
+  document.getElementById('hL').textContent = EN ? 'projects' : 'progetti';
+  const updHero = () => { const a = cats.querySelector('.chip[aria-pressed="true"]');
+    document.getElementById('hN').textContent = pad(document.querySelectorAll('#ix .ix__r:not(.out)').length);
+    document.getElementById('hC').textContent = a.dataset.c === 'all' ? (EN ? 'all categories' : 'tutte le categorie') : a.querySelector('span').textContent; };
   const visible = () => L.map((p, i) => i).filter(i => filter === 'all' || L[i].cat === filter);
   const applyFilter = c => {
     filter = c;
     cats.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === c));
     document.querySelectorAll('#ix .ix__r, #gr .gc').forEach(r => r.classList.toggle('out', c !== 'all' && r.dataset.c !== c));
+    updHero(); updCuts();
   };
   cats.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) applyFilter(b.dataset.c); });
+  updHero(); updCuts();
   const qs = new URLSearchParams(location.search);
   if (qs.get('cat') && cnt[qs.get('cat')]) applyFilter(qs.get('cat'));
   document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
@@ -230,7 +344,7 @@
   ix.addEventListener('mouseover', e => {
     const r = e.target.closest('.ix__r'); if (!r || matchMedia('(max-width:700px)').matches) return;
     const i = +r.dataset.i; if (i === hov) return; hov = i;
-    pvI.forEach(im => im.src = L[i].thumbs[0].replace('/m/', '/l/'));
+    pvI.forEach(im => im.src = L[i].thumbs[L[i].pv].replace('/m/', '/l/'));
     document.getElementById('pvK').textContent = pad(i + 1); document.getElementById('pvC').textContent = L[i].catT;
     pv.classList.add('on'); kick(pvG);
   });
