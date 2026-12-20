@@ -49,7 +49,7 @@
     <div class="g ft mono">
       <span>Surreo Studio</span><a href="/cv.html">CV</a><a href="/cv2.html">CV2</a><a href="/privacy.html">Privacy</a>
       <a href="https://www.instagram.com/surreo_studio/" target="_blank" rel="noopener">Instagram</a>
-      <span>Unbased #Design Studio · IT / DE · © 2026</span>
+      <span>Unbased #Design Studio · IT / DE · P.IVA 02189110675 · © 2026</span>
     </div>`;
   }
 

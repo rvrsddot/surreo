@@ -149,6 +149,10 @@
     ["Il messaggio arriva direttamente a noi. Scrivici per sapere quando apre la prossima edizione.",
      "Your message comes straight to us. Write to us to find out when the next edition opens.",
      "Je bericht komt rechtstreeks bij ons terecht. Schrijf ons om te weten wanneer de volgende editie opent."],
+    ["I dati del modulo ci arrivano tramite Formspree e li usiamo solo per risponderti.",
+     "Form data reaches us through Formspree and is used only to reply to you.",
+     "De gegevens van het formulier bereiken ons via Formspree en we gebruiken ze alleen om je te antwoorden."],
+    ["Informativa privacy", "Privacy policy", "Privacyverklaring"],
 
     /* ---- popup corso / card (usati quando ci sono corsi attivi) ---- */
     ["CORSO.DETAIL", "COURSE.DETAIL", "CURSUS.DETAIL"],
