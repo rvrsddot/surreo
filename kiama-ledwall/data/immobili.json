@@ -81,95 +81,6 @@
   ]
  },
  {
-  "url": "https://www.kiamaimmobiliare.com/i-38-vendita-appartamento-teramo/",
-  "codice": "Cod. GG7",
-  "titolo": "Appartamento in vendita a Teramo",
-  "zona": "Viale Europa, 75",
-  "stato": "",
-  "prezzo": "€ 99.000",
-  "mq": "79",
-  "camere": "1",
-  "bagni": "2",
-  "foto": [
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/2026062090223-2.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/2026062090225-3.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/2026062090222-1.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/2026062090227-4.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/2026062090229-5.jpeg",
-   "https://cdn3.gestim.biz/custom/04622/foto/2026/06/2026062090231-6.jpeg"
-  ],
-  "caratteristiche": [
-   [
-    "Locali",
-    "2"
-   ],
-   [
-    "Piano",
-    "Piano terra"
-   ],
-   [
-    "Stato conservazione",
-    "Ottimo"
-   ],
-   [
-    "Stato attuale",
-    "Libero al rogito"
-   ],
-   [
-    "Posizione",
-    "Semicentrale"
-   ],
-   [
-    "Anno di costruzione",
-    "2006"
-   ],
-   [
-    "Riscaldamento",
-    "Autonomo"
-   ],
-   [
-    "Giardino",
-    "Privato"
-   ],
-   [
-    "Terrazzo",
-    "Presente"
-   ],
-   [
-    "Balconi",
-    "Presente"
-   ],
-   [
-    "Posto auto",
-    "Coperto"
-   ],
-   [
-    "Box",
-    "Singolo"
-   ],
-   [
-    "Ascensore",
-    "Si"
-   ],
-   [
-    "Cucina",
-    "A vista"
-   ],
-   [
-    "Arredato",
-    "Parzialmente arredato"
-   ],
-   [
-    "Esposizione",
-    "nord - sud"
-   ],
-   [
-    "Infissi",
-    "doppio vetro alluminio"
-   ]
-  ]
- },
- {
   "url": "https://www.kiamaimmobiliare.com/i-44-vendita-casa-singola-teramo-san-nicolo-a-tordino/",
   "codice": "Cod. GG12",
   "titolo": "Casa singola in vendita a Teramo",
@@ -2517,7 +2428,7 @@
   "url": "https://www.kiamaimmobiliare.com/i-125-vendita-appartamento-teramo-san-nicolo-a-tordino/",
   "codice": "Cod. A11",
   "titolo": "Appartamento in vendita a Teramo",
-  "zona": "San Nicolò a Tordino - Via Cristoforo Colombo, 128",
+  "zona": "San Nicolò a Tordino - Via Cristoforo Colombo, 126",
   "stato": "Nuovo",
   "prezzo": "€ 72.000",
   "mq": "70",
