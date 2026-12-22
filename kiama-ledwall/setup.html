@@ -7,8 +7,7 @@
 <title>Setup ledwall · KIAMA Immobiliare · SURREO</title>
 <link rel="stylesheet" href="/assets/fonts/surreo.css">
 <link rel="stylesheet" href="/bn/bn.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600&display=swap" rel="stylesheet">
+<link href="font/mulish.css" rel="stylesheet">
 <style>
   /* SURREO B/N: stessi font, colori e griglia a 12 colonne del sito.
      L'anteprima «Sul ledwall» usa invece l'aspetto del ledwall KIAMA. */
@@ -62,6 +61,14 @@
   .corpo{padding:0 var(--pad) var(--pad)}
   .lista{grid-column:1/6;list-style:none;border-right:var(--line);padding-right:var(--gut)}
   .lista li + li{border-top:var(--soft)}
+  /* maniglia: si trascina per spostare l'annuncio su o giù */
+  .lista li{display:flex;align-items:stretch}
+  .presa{flex:none;width:28px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;color:var(--g)}
+  .presa:hover{color:var(--k);background:rgba(10,10,10,.04)}
+  .presa svg{display:block;width:10px;height:16px;fill:currentColor}
+  .lista li.trascina{position:relative;z-index:5;background:var(--w);box-shadow:0 10px 28px rgba(0,0,0,.2)}
+  .lista li.trascina .presa{cursor:grabbing;color:var(--k)}
+  body.trascinando{user-select:none;-webkit-user-select:none;cursor:grabbing}
   .voce{appearance:none;width:100%;background:none;border:0;cursor:pointer;text-align:left;display:grid;
     grid-template-columns:26px 64px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 6px 10px 0}
   .voce:hover{background:rgba(10,10,10,.04)}
@@ -179,7 +186,8 @@
 <section class="head g12">
   <h1>Setup <span class="it">ledwall</span></h1>
   <p>Per ogni annuncio scegli la foto di copertina e come ritagliarla: originale, quadrata 1:1, verticale 4:5 o orizzontale 16:9.
-     Quando hai finito premi «Aggiorna ledwall»: gli schermi si aggiornano da soli in circa un minuto.</p>
+     Per cambiare l'ordine delle case trascina la maniglia accanto all'annuncio, su o giù.
+     Quando hai finito premi «Aggiorna ledwall»: il ledwall aperto in questo browser riparte subito.</p>
 </section>
 
 <div class="barra g12 mono">
@@ -200,7 +208,7 @@
 
 <div class="avviso mono" id="avviso"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="qrcode.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const FORMATI = {'': null, '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9};
@@ -231,6 +239,16 @@ $('cnF').addEventListener('submit', e => {
 let lista = [], scelte = {}, filtro = 'tutti', attuale = 0, daPubblicare = 0;
 try { scelte = JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) {}
 try { daPubblicare = Number(localStorage.getItem(CHIAVE + '.da')) || 0; } catch (e) {}
+// ordine delle case deciso trascinando (vuoto = il ledwall le mescola come prima)
+let ordine = [];
+try { ordine = JSON.parse(localStorage.getItem(CHIAVE + '.ordine')) || []; } catch (e) {}
+const salvaOrdine = () => { try { localStorage.setItem(CHIAVE + '.ordine', JSON.stringify(ordine)); } catch (e) {} };
+// mette la lista nell'ordine salvato; gli annunci nuovi restano in fondo
+function ordina(a){
+  if(!ordine.length) return a;
+  const pos = {}; ordine.forEach((u, k) => { pos[u] = k; });
+  return a.map((x, k) => ({x, k: x.url in pos ? pos[x.url] : ordine.length + k})).sort((p, q) => p.k - q.k).map(p => p.x);
+}
 const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(scelte)); localStorage.setItem(CHIAVE + '.da', daPubblicare); } catch (e) {} };
 
 // formato naturale di ogni foto (senza scaricarla due volte)
@@ -301,7 +319,9 @@ function disegnaLista(){
   v.forEach(i => {
     const x = lista[i], s = scelte[x.url], [a, b] = righe(x.titolo);
     const li = document.createElement('li');
-    li.innerHTML = '<button type="button" class="voce' + (i === attuale ? ' on' : '') + '" data-i="' + i + '">' +
+    li.dataset.i = i;
+    li.innerHTML = '<span class="presa" title="Trascina per spostare su o giù" aria-label="Sposta"><svg viewBox="0 0 10 16"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="2" cy="14" r="1.6"/><circle cx="8" cy="14" r="1.6"/></svg></span>' +
+      '<button type="button" class="voce' + (i === attuale ? ' on' : '') + '" data-i="' + i + '">' +
       '<span class="i mono">' + String(i + 1).padStart(2, '0') + '</span><span class="mini"></span>' +
       '<span class="t"><b>' + a + '</b><span>' + (b || x.zona || '') + '</span></span>' +
       '<span class="s mono">' + x.prezzo + '<em>' + (s ? NOMI[s.formato] + ' · foto ' + (s.foto + 1) : 'Da sistemare') + '</em></span></button>';
@@ -311,6 +331,61 @@ function disegnaLista(){
 }
 $('lista').addEventListener('click', e => { const b = e.target.closest('.voce'); if(b) apri(Number(b.dataset.i)); });
 
+/* ---------- ordine: si trascina la maniglia su o giù ---------- */
+$('lista').addEventListener('pointerdown', e => {
+  const presa = e.target.closest('.presa');
+  if(!presa || e.button > 0) return;
+  e.preventDefault();
+  const ol = $('lista'), li = presa.parentNode;
+  let y0 = e.clientY, yy = e.clientY, sc = scrollY, giro = 0;
+  presa.setPointerCapture(e.pointerId);
+  li.classList.add('trascina'); document.body.classList.add('trascinando');
+  // l'annuncio segue il puntatore; appena il suo centro supera quello del vicino, si scambiano di posto
+  const sposta = () => {
+    for(let n = 0; n < 200; n++){
+      li.style.transform = 'translateY(' + (yy - y0) + 'px)';
+      const r = li.getBoundingClientRect(), mezzo = r.top + r.height / 2;
+      const prima = li.previousElementSibling, dopo = li.nextElementSibling;
+      const t0 = li.offsetTop;
+      if(dopo && mezzo > dopo.getBoundingClientRect().top + dopo.offsetHeight / 2) ol.insertBefore(dopo, li);
+      else if(prima && mezzo < prima.getBoundingClientRect().top + prima.offsetHeight / 2) ol.insertBefore(li, prima);
+      else return;
+      y0 += li.offsetTop - t0;
+    }
+  };
+  // vicino ai bordi della finestra la pagina scorre da sola
+  const scorri = () => {
+    const v = yy < 70 ? -14 : yy > innerHeight - 70 ? 14 : 0;
+    if(v) scrollBy(0, v);
+    if(scrollY !== sc){ y0 -= scrollY - sc; sc = scrollY; sposta(); }
+    giro = requestAnimationFrame(scorri);
+  };
+  giro = requestAnimationFrame(scorri);
+  const muovi = ev => { yy = ev.clientY; sposta(); };
+  const fine = () => {
+    cancelAnimationFrame(giro);
+    presa.removeEventListener('pointermove', muovi);
+    presa.removeEventListener('pointerup', fine);
+    presa.removeEventListener('pointercancel', fine);
+    li.classList.remove('trascina'); li.style.transform = ''; document.body.classList.remove('trascinando');
+    // i posti degli annunci visibili si riempiono nel nuovo ordine; quelli nascosti dal filtro restano dove sono
+    const nuovi = [...ol.querySelectorAll('li[data-i]')].map(l => lista[Number(l.dataset.i)]);
+    const posti = visibili();
+    const aperto = lista[attuale];
+    const prima = lista.map(x => x.url).join();
+    posti.forEach((k, n) => { lista[k] = nuovi[n]; });
+    if(lista.map(x => x.url).join() === prima) return;
+    ordine = lista.map(x => x.url); salvaOrdine();
+    attuale = lista.indexOf(aperto);
+    if($('numero')) $('numero').textContent = String(attuale + 1).padStart(2, '0');
+    daPubblicare++; salva(); conta();
+    disegnaLista();
+  };
+  presa.addEventListener('pointermove', muovi);
+  presa.addEventListener('pointerup', fine);
+  presa.addEventListener('pointercancel', fine);
+});
+
 /* ---------- editor ---------- */
 let R = 1.5;                                                     // formato della foto aperta
 async function apri(i){
@@ -319,7 +394,7 @@ async function apri(i){
   const x = lista[i], s = scelta(x), [a, b] = righe(x.titolo), url = x.foto[s.foto] || x.foto[0];
   $('ed').innerHTML = `
     <div class="eh">
-      <span class="mono">Annuncio ${String(i + 1).padStart(2, '0')} / ${lista.length} · ${x.codice || ''}</span>
+      <span class="mono">Annuncio <span id="numero">${String(i + 1).padStart(2, '0')}</span> / ${lista.length} · ${x.codice || ''}</span>
       <h2>${a}${b ? ' <span class="it">' + b + '</span>' : ''}</h2>
       <span class="pr">${x.prezzo}</span>
       <a class="mono" href="${x.url}" target="_blank" rel="noopener">Scheda sul sito ↗</a>
@@ -478,12 +553,12 @@ $('cerca').addEventListener('input', disegnaLista);
 
 /* ---------- aggiorna: passa le scelte al ledwall aperto in questo browser, che riparte subito ---------- */
 $('aggiorna').addEventListener('click', () => {
-  try { localStorage.setItem(PUBBLICATO, JSON.stringify({quando: Date.now(), scelte})); } catch (e) {}
+  try { localStorage.setItem(PUBBLICATO, JSON.stringify({quando: Date.now(), scelte, ordine: ordine.length ? lista.map(x => x.url) : []})); } catch (e) {}
   daPubblicare = 0; salva(); conta();
   const ora = new Date().toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'});
   $('stato').textContent = 'Ledwall aggiornato alle ' + ora;
   const a = $('avviso');
-  a.textContent = 'Ledwall aggiornato · la pagina del ledwall aperta in questo browser riparte subito con le nuove scelte.';
+  a.textContent = 'Ledwall aggiornato · la pagina del ledwall aperta in questo browser riparte subito con le nuove scelte e il nuovo ordine.';
   a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 3800);
 });
 
@@ -491,7 +566,7 @@ $('aggiorna').addEventListener('click', () => {
 (async () => {
   try{
     const r = await fetch('/kiama-ledwall/data/immobili.json?t=' + Date.now(), {cache: 'no-store'});
-    lista = (await r.json()).filter(x => x.foto && x.foto.length);
+    lista = ordina((await r.json()).filter(x => x.foto && x.foto.length));
   }catch(e){ lista = []; }
   conta();
   disegnaLista();

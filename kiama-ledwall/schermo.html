@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>KIAMA Immobiliare · Ledwall</title>
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="font/mulish.css" rel="stylesheet">
 <style>
   /* niente unità cq: il browser del ledwall non le supporta */
   :root{--blu:#849fad;--scuro:#222;--chiaro:#fff;--fondo:#fff;
@@ -95,7 +95,7 @@
 <div id="scritta"></div>
 <div id="stacco"><img src="https://www.kiamaimmobiliare.com/img/logo_col.png" alt="KIAMA Immobiliare"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="qrcode.js"></script>
 <script>
 // ?secondi=5  quanto resta il rettangolo su ogni casa
 const opzioni = new URLSearchParams(location.search);
@@ -170,10 +170,14 @@ const piccolo = Math.min(innerWidth, innerHeight) < 600;
    la foto di copertina, il formato (1:1, 4:5, 16:9) e il ritaglio. Il ledwall si ricarica subito e le usa. */
 const PUBBLICATO = 'kiama.ledwall.pubblicato';
 const FORMATI = {'1:1': 1, '4:5': .8, '16:9': 16 / 9};
-let scelteLed = {};
+let scelteLed = {}, ordineLed = [];
 function leggiScelte(){
   let dati = {};
-  try{ dati = (JSON.parse(localStorage.getItem(PUBBLICATO)) || {}).scelte || {}; }catch(e){ dati = {}; }
+  let tutto = {};
+  try{ tutto = JSON.parse(localStorage.getItem(PUBBLICATO)) || {}; }catch(e){ tutto = {}; }
+  dati = tutto.scelte || {};
+  // ordine scelto nel setup trascinando gli annunci (vuoto = case mescolate)
+  ordineLed = Array.isArray(tutto.ordine) ? tutto.ordine.filter(u => typeof u === 'string').slice(0, 1000) : [];
   // si accettano solo numeri e formati noti
   const num = (v, a, b, d) => (typeof v === 'number' && v >= a && v <= b) ? v : d;
   scelteLed = {};
@@ -193,6 +197,11 @@ function ritaglio(s, R){
   return {x: Math.min(Math.max(s.cx - w / 2, 0), 1 - w), y: Math.min(Math.max(s.cy - h / 2, 0), 1 - h), w, h, F};
 }
 addEventListener('storage', e => { if(e.key === PUBBLICATO) ricarica(); });
+// case nell'ordine del setup; quelle nuove, non ancora ordinate, in fondo
+function inOrdine(a){
+  const pos = {}; ordineLed.forEach((u, k) => { pos[u] = k; });
+  return a.map((x, k) => ({x: x, k: pos.hasOwnProperty(x.url) ? pos[x.url] : ordineLed.length + k})).sort((p, q) => p.k - q.k).map(p => p.x);
+}
 
 // la copertina scelta nel setup (altrimenti la prima foto), già ritagliata nel formato scelto
 const primaFoto = x => {
@@ -738,7 +747,7 @@ let gruppiVisti = 0;
 async function giro(){
   leggiScelte();
   await leggi();
-  coda = mescola(lista);
+  coda = ordineLed.length ? inOrdine(lista) : mescola(lista);
   scorte = {orizzontali: [], verticali: []};
   let gruppo = await prossimoGruppo();
   if(!gruppo.length){ await aspetta(10000); return giro(); }
