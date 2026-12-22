@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KIAMA Immobiliare · Ledwall</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  /* niente unità cq: il browser del ledwall non le supporta */
+  :root{--blu:#849fad;--scuro:#222;--chiaro:#fff;--fondo:#fff;
+    --celestino:#ccd9df;                                  /* carta da zucchero chiaro */
+    --gap:2vmin;--raggio:1.4vmin;--piede:11vmin;--testa:11vmin;
+    --filo:.15vmin;--filo-on:.45vmin}                     /* contorno interno delle schede: normale e selezionata */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--celestino);color:var(--scuro);
+    font-family:Mulish,system-ui,sans-serif;cursor:none}
+  /* mosaico: i riquadri sono posizionati dallo script, ognuno nel formato della sua foto */
+  main{position:fixed;top:var(--testa);left:0;right:0;bottom:var(--piede);transition:opacity .6s}
+  main.via{opacity:0}
+  /* schede senza fondo: foto e scritte direttamente sul carta da zucchero,
+     un filo celeste KIAMA disegnato all'interno del bordo. La selezionata ha il filo più spesso */
+  .casa{position:absolute;z-index:1;display:flex;flex-direction:column;
+    border-radius:var(--raggio);overflow:hidden}
+  .casa::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;border:var(--filo) solid var(--blu);
+    border-radius:inherit;pointer-events:none;transition:border-width .5s}
+  .casa.on{z-index:3}
+  .casa.on::after{border-width:var(--filo-on)}
+  .casa .img{position:relative;flex:1;min-height:0;background:center/contain no-repeat}
+  /* annuncio nuovo: tondo celeste KIAMA in alto a destra della foto, scritta nera, lampeggia */
+  .nuovo{position:absolute;top:calc(var(--c) * .15);right:calc(var(--c) * .15);width:calc(var(--c) * .62);height:calc(var(--c) * .62);
+    border-radius:50%;background:var(--blu);color:var(--scuro);display:flex;align-items:center;justify-content:center;
+    font-size:calc(var(--c) * .125);font-weight:600;letter-spacing:.06em;animation:lampeggia 1.4s ease-in-out infinite}
+  @keyframes lampeggia{0%,100%{opacity:1}50%{opacity:.15}}
+  /* didascalia alta --c (messa dallo script): ha una misura minima, così nelle case piccole
+     le scritte restano leggibili. Scritte e QR sono in proporzione alla didascalia */
+  .casa .testo{flex:none;height:var(--c);padding:calc(var(--c) * .167) calc(var(--c) * .18);
+    display:flex;align-items:center;overflow:hidden}
+  .casa .scritte{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+  .casa h2{font-size:calc(var(--c) * .165);line-height:1.15;font-weight:500;min-width:0;width:100%;height:2.3em}
+  /* ogni riga è una frase intera: se non ci sta si rimpicciolisce, non va a capo */
+  .riga{display:block;white-space:nowrap;overflow:hidden}
+  .casa .prezzo{flex:none;width:100%;font-size:calc(var(--c) * .28);line-height:1;font-weight:500;color:var(--scuro)}
+  /* QR della casa a destra delle scritte: scuro, senza fondo */
+  .casa .qr{flex:none;width:calc(var(--c) * .6);height:calc(var(--c) * .6);margin-left:calc(var(--c) * .14)}
+  .casa .qr svg{width:100%;height:100%;display:block}
+
+  /* fascia in alto, speculare al piede: la K a sinistra e una barra orizzontale fino al margine destro
+     che si riempie nei secondi di ogni casa; segue i bordi delle case come il piede */
+  #testa{position:fixed;left:0;right:0;top:0;height:calc(var(--gap) + 6.2vmin);padding:var(--gap) var(--gap) 0;
+    display:flex;align-items:center;transition:padding .9s cubic-bezier(.7,0,.2,1)}
+  #testa img{height:6.2vmin;width:auto;display:block;flex:none;margin-right:var(--gap)}
+  #corsa{position:relative;flex:1;height:2px;background:var(--blu)}
+  #corsa i{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--scuro);transform:scaleX(0);transform-origin:0 50%}
+
+  /* striscia in basso: logo a sinistra, scritta a destra, sugli stessi margini del mosaico */
+  #piede{position:fixed;left:0;right:0;bottom:0;height:var(--piede);padding:0 var(--gap) var(--gap);
+    display:flex;align-items:center;justify-content:space-between;transition:padding .9s cubic-bezier(.7,0,.2,1)}
+  /* la K come un'icona: il file è ritagliato sul contorno esatto della K,
+     così parte dal margine del mosaico senza sbordare */
+  #piede img{height:6.2vmin;width:auto;display:block}
+  /* asta di 2 px alta come la K, a metà tra la K e la scritta (la striscia distribuisce lo spazio in parti uguali) */
+  #asta{display:block;flex:none;width:2px;height:6.2vmin;background:var(--scuro)}
+  /* scritta su due righe giustificate: la maiuscola della prima parte dal bordo alto del logo,
+     la base della seconda cade sul bordo basso (misure calcolate dallo script) */
+  #dicitura{display:block;overflow:visible}
+  #dicitura text{font-family:Mulish,system-ui,sans-serif;font-weight:600;fill:var(--scuro)}
+
+  #stacco{position:fixed;top:0;left:0;right:0;bottom:0;z-index:5;display:grid;place-items:center;background:var(--blu);
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  #stacco.on{opacity:1;visibility:visible}
+  #stacco img{width:70vw;width:min(70vw,90vh);height:auto;filter:brightness(0) invert(1)}
+  #stacco.on img{animation:entra 2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes entra{0%{opacity:0;transform:scale(.7)}35%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.06)}}
+
+  /* schermata "AGENZIA IMMOBILIARE": la scritta ripetuta su tutto lo schermo, a turno con il logo */
+  #scritta{position:fixed;top:0;left:0;right:0;bottom:0;z-index:5;background:var(--celestino);
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  #scritta.on{opacity:1;visibility:visible}
+  #scritta.tipo2{background:var(--blu)}
+  #scritta svg{display:block;width:100%;height:100%}
+  #scritta text{font-family:Mulish,system-ui,sans-serif;font-weight:600;fill:var(--scuro)}
+  #scritta.tipo2 text{fill:var(--chiaro)}
+
+</style>
+</head>
+<body>
+<header id="testa"><img src="kiama-k.png" alt=""><span id="corsa"><i></i></span></header>
+<main id="griglia" class="via"></main>
+<footer id="piede">
+  <img src="kiama-k.png" alt="KIAMA Immobiliare">
+  <i id="asta"></i>
+  <svg id="dicitura" aria-label="Agenzia immobiliare"><text>AGENZIA</text><text>IMMOBILIARE</text></svg>
+</footer>
+<div id="scritta"></div>
+<div id="stacco"><img src="https://www.kiamaimmobiliare.com/img/logo_col.png" alt="KIAMA Immobiliare"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+// ?secondi=5  quanto resta il rettangolo su ogni casa
+const opzioni = new URLSearchParams(location.search);
+const SECONDI = Math.max(2, Number(opzioni.get('secondi')) || 5);
+// soluzione scelta: mosaico libero da 4 case (?case= per cambiarne il numero).
+// Le altre due ipotesi restano provabili con ?schema=
+//   fasce        5 case 2 · 1 · 2: la selezionata al centro, le altre scorrono a nastro
+//   protagonista 4 case: la selezionata molto grande, le altre 3 in una fascia accanto
+const SCHEMA = ['fasce', 'protagonista', 'mosaico'].includes(opzioni.get('schema')) ? opzioni.get('schema') : 'mosaico';
+const QUANTE = {fasce: 5, protagonista: 4, mosaico: Math.min(8, Math.max(3, Number(opzioni.get('case')) || 4))}[SCHEMA];
+const $ = id => document.getElementById(id);
+const aspetta = ms => new Promise(ok => setTimeout(ok, ms));
+// ?seme=numero: stesso ordine delle case a ogni apertura (serve per confrontare le soluzioni)
+const caso = (seme => {
+  if(!seme) return Math.random;
+  return () => { seme = (seme + 0x6D2B79F5) | 0; let t = Math.imul(seme ^ seme >>> 15, 1 | seme); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+})(Number(opzioni.get('seme')) || 0);
+const mescola = a => { a = [...a]; for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(caso() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let lista = [], coda = [];
+
+// annunci nuovi: data/visti.json (scritto dal bot) dice il giorno in cui ogni annuncio è comparso.
+// È nuovo se è comparso negli ultimi 7 giorni (?giorni= per cambiarli), o se non è ancora nell'elenco
+const GIORNI = Math.max(1, Number(opzioni.get('giorni')) || 7);
+let visti = null;
+async function leggiVisti(){
+  for(const url of ['data/visti.json', 'https://surreostudio.com/kiama-ledwall/data/visti.json']){
+    try{
+      const r = await fetch(url + '?t=' + Date.now(), {cache:'no-store'});
+      if(r.ok){ visti = await r.json(); return; }
+    }catch(e){ console.warn('Lettura non riuscita da ' + url, e); }
+  }
+  visti = null;                                                    // senza elenco nessun tondo, meglio che tutti
+}
+function nuovo(x){
+  if(!visti) return false;
+  const giorno = visti[x.url];
+  if(!giorno) return true;
+  return (Date.now() - new Date(giorno + 'T00:00:00')) / 864e5 < GIORNI;
+}
+
+// legge i dati accanto alla pagina; se non ci riesce (pagina aperta come file dal Mac)
+// li prende dal sito online
+const ONLINE = 'https://surreostudio.com/kiama-ledwall/data/immobili.json';
+async function leggi(){
+  await Promise.all([leggiCase(), leggiVisti()]);
+}
+async function leggiCase(){
+  for(const url of ['data/immobili.json', ONLINE]){
+    try{
+      const r = await fetch(url + '?t=' + Date.now(), {cache:'no-store'});
+      const nuova = await r.json();
+      if(nuova.length){ lista = nuova; return; }
+    }catch(e){ console.warn('Lettura non riuscita da ' + url, e); }
+  }
+}
+
+function carica(src){
+  return new Promise(ok => {
+    const img = new Image();
+    img.onload = () => ok(img.naturalWidth ? {src, r: img.naturalWidth / img.naturalHeight} : null);
+    img.onerror = () => ok(null);
+    setTimeout(() => ok(null), 30000);
+    img.src = src;
+  });
+}
+
+// nel mosaico un riquadro può prendere mezzo schermo: foto grande,
+// la piccola del sito (650 px) solo sui telefoni
+const piccolo = Math.min(innerWidth, innerHeight) < 600;
+const primaFoto = x => {
+  const src = x.foto && x.foto[0];
+  if(!src) return Promise.resolve(null);
+  if(!piccolo) return carica(src);
+  return carica(src.replace('/foto/', '/foto/thumb/')).then(s => s || carica(src));
+};
+
+// prende i prossimi annunci della coda finché non ne ha 6 con la foto
+// gruppi omogenei: 6 case con foto dello stesso formato (tutte orizzontali o tutte verticali).
+// Le case scaricate aspettano nella loro scorta finché il loro formato non arriva a 6
+const formato = r => r >= 1 ? 'orizzontali' : 'verticali';
+let scorte = {orizzontali: [], verticali: []};
+async function prossimoGruppo(){
+  for(;;){
+    for(const k in scorte) if(scorte[k].length >= QUANTE) return scorte[k].splice(0, QUANTE);
+    if(!coda.length) break;
+    const pezzi = coda.splice(0, QUANTE);
+    const foto = await Promise.all(pezzi.map(primaFoto));
+    pezzi.forEach((x, i) => { if(foto[i]) scorte[formato(foto[i].r)].push({...x, img: foto[i].src, r: foto[i].r}); });
+  }
+  // fine giro: gli avanzi. Se insieme stanno in un gruppo si uniscono, altrimenti un formato alla volta
+  const o = scorte.orizzontali, v = scorte.verticali;
+  if(o.length + v.length <= QUANTE) return o.splice(0).concat(v.splice(0));
+  return (o.length >= v.length ? o : v).splice(0, QUANTE);
+}
+
+const maiuscola = t => t.replace(/^./, c => c.toUpperCase());
+
+// "Appartamento in vendita a Teramo" → "Appartamento in vendita" / "a Teramo"
+function righe(t){
+  const m = t.match(/^(.+?\bin vendita)\s+(a\s.+)$/i);
+  return m ? [m[1], m[2]] : [t];
+}
+
+// rimpicciolisce ogni riga finché la frase non ci sta intera
+// larghezza di una frase scritta in Mulish, per 1 px di corpo
+const ctxMisura = document.createElement('canvas').getContext('2d');
+function larghezzaTesto(t, peso){ ctxMisura.font = peso + ' 100px Mulish'; return ctxMisura.measureText(t).width / 100; }
+
+const spanRiga = testo => { const sp = document.createElement('span'); sp.className = 'riga'; sp.textContent = testo; return sp; };
+
+/* ---------- mosaico ----------
+   Ogni scheda = foto nel suo formato r + didascalia alta il 24% della larghezza:
+   quindi ogni scheda ha un formato fisso a = 1 / (1/r + 0,24), cioè w = a·h.
+   Affiancando riquadri (stessa altezza) o impilandoli (stessa larghezza)
+   si ottiene ancora una retta, quindi per ogni composizione si sa subito
+   quanto sarebbe larga a parità di altezza. Si provano migliaia di composizioni
+   e si tiene quella che riempie lo schermo esattamente, con riquadri di misure
+   diverse e ognuna abbastanza larga per scritte e QR.
+   Per ogni casa si sceglie la composizione in cui lei è la più grande:
+   a ogni selezione le schede si ricompongono senza mai sovrapporsi. */
+const PROVE = 40000;
+// didascalia alta C0 + K × larghezza della scheda. C0 è fisso (dipende dallo schermo):
+// nelle case piccole la didascalia è in proporzione più alta, e le scritte restano leggibili.
+// Una scheda larga w è alta w / formato della foto + didascalia: w = a·h + b
+const K = .155;
+let C0 = 0;
+const didascalia = w => C0 + K * w;
+const modello = r => { const a = 1 / (1 / r + K); return {a, b: -C0 * a}; };
+const altezza = (d, w) => w / d.dati.r + didascalia(w);
+
+function alberoCaso(foglie, ids, g){
+  if(ids.length === 1) return {foglia: ids[0], ...modello(foglie[ids[0]].r)};
+  const k = 1 + Math.floor(Math.random() * (ids.length - 1));
+  const L = alberoCaso(foglie, ids.slice(0, k), g), R = alberoCaso(foglie, ids.slice(k), g);
+  if(Math.random() < .5) return {dir: 'o', figli: [L, R], a: L.a + R.a, b: L.b + R.b + g};
+  const S = 1 / L.a + 1 / R.a;
+  return {dir: 'v', figli: [L, R], a: 1 / S, b: (L.b / L.a + R.b / R.a - g) / S};
+}
+
+function piazza(n, x, y, w, h, g, fuori){
+  if(n.figli === undefined){ fuori[n.foglia] = {l: x, t: y, w, h}; return fuori; }
+  const [A, B] = n.figli;
+  if(n.dir === 'o'){
+    const wa = A.a * h + A.b, wb = B.a * h + B.b, sc = (w - g) / (wa + wb);
+    piazza(A, x, y, wa * sc, h, g, fuori); piazza(B, x + wa * sc + g, y, wb * sc, h, g, fuori);
+  } else {
+    const ha = (w - A.b) / A.a, hb = (w - B.b) / B.a, sc = (h - g) / (ha + hb);
+    piazza(A, x, y, w, ha * sc, g, fuori); piazza(B, x, y + ha * sc + g, w, hb * sc, g, fuori);
+  }
+  return fuori;
+}
+
+// se la composizione è più stretta dello schermo, un po' dello spazio avanzato va tra le colonne
+// (così, quando avanza poco, le case di sinistra partono dal margine e quelle di destra finiscono sul margine);
+// se avanza molto, le distanze crescono al massimo di 2,5 spazi e il resto si divide ai due lati,
+// per non aprire buchi in mezzo. Lo spostamento cresce con la posizione: nessuna scheda si sovrappone
+function giustifica(pezzi, W, asse){
+  const [pos, dim] = asse === 'y' ? ['t', 'h'] : ['l', 'w'];
+  const sx = Math.min(...pezzi.map(p => p[pos])), dx = Math.max(...pezzi.map(p => p[pos] + p[dim]));
+  const largo = dx - sx, D = W - largo;
+  if(D < .5) return pezzi;
+  const g = Math.min(innerWidth, innerHeight) * .02, sparso = Math.min(D, g * 2.5), lato = (D - sparso) / 2;
+  return pezzi.map(p => {
+    const corsa = largo - p[dim];
+    return {...p, [pos]: lato + (corsa > .5 ? (p[pos] - sx) * (1 + sparso / corsa) : sparso / 2)};
+  });
+}
+
+// tutte le composizioni possibili con le case in quest'ordine (per le soluzioni a nastro)
+function alberiFissi(foglie, ids, g){
+  if(ids.length === 1) return [{foglia: ids[0], ...modello(foglie[ids[0]].r), forma: 'x'}];
+  const out = [];
+  for(let k = 1; k < ids.length; k++){
+    const Ls = alberiFissi(foglie, ids.slice(0, k), g), Rs = alberiFissi(foglie, ids.slice(k), g);
+    for(const L of Ls) for(const R of Rs){
+      out.push({dir: 'o', figli: [L, R], a: L.a + R.a, b: L.b + R.b + g, forma: 'o(' + L.forma + ',' + R.forma + ')'});
+      const S = 1 / L.a + 1 / R.a;
+      out.push({dir: 'v', figli: [L, R], a: 1 / S, b: (L.b / L.a + R.b / R.a - g) / S, forma: 'v(' + L.forma + ',' + R.forma + ')'});
+    }
+  }
+  return out;
+}
+
+// soluzioni a nastro: per ogni casa selezionata le case stanno in un ordine fisso
+// (fasce: due prima, la selezionata, due dopo; protagonista: la selezionata, poi le altre),
+// così a ogni passo tutte scalano di un posto. Fra tutte le composizioni con quell'ordine
+// si sceglie quella che riempie meglio lo schermo con la selezionata nettamente più grande.
+// Le case toccano sempre i margini: lo spazio avanzato va tra le file
+function pianoNastro(gruppo, W, H, g){
+  const n = gruppo.length, centro = SCHEMA === 'fasce' ? Math.floor(n / 2) : 0;
+  const ordine = s => Array.from({length: n}, (_, i) => (s - centro + i + n) % n);
+  // foto verticali su schermo orizzontale: in fila, sempre nello stesso ordine a nastro
+  if(W > H * 1.2 && gruppo.every(x => x.r < 1)) return pianoFila(gruppo, W, H, g, ordine);
+  const piano = [];
+  let formaPrima = null;
+  for(let s = 0; s < n; s++){
+    const seq = ordine(s);
+    let meglio = null;
+    for(const t of alberiFissi(gruppo, seq, g)){
+      let w = t.a * H + t.b, h = H;
+      if(w > W){ w = W; h = (W - t.b) / t.a; }
+      // tutto parte dal margine superiore: lo spazio che avanza in altezza resta sotto
+      const pezzi = giustifica(piazza(t, (W - w) / 2, 0, w, h, g, []), W);
+      const aree = pezzi.map(p => p.w * p.h / (W * H));
+      const vuoto = 1 - aree.reduce((x, y) => x + y, 0);
+      const altre = pezzi.filter((_, i) => i !== s);
+      const dominio = aree[s] / Math.max(...aree.filter((_, i) => i !== s));
+      const piccola = n > 1 ? Math.min(...altre.map(p => Math.min(p.w / W, p.h / H))) : 1;
+      const voto = vuoto * 10 + Math.max(0, 2 - dominio) * 15 - Math.min(dominio, 3) * .5
+                 - Math.min(piccola, .4) * 6 + (formaPrima && t.forma !== formaPrima ? .4 : 0);
+      if(!meglio || voto < meglio.voto) meglio = {voto, pezzi, forma: t.forma};
+    }
+    piano.push(meglio.pezzi);
+    formaPrima = meglio.forma;
+  }
+  return piano;
+}
+
+// composizioni possibili: ogni scheda nel formato esatto della sua foto, nessuna sovrapposizione.
+// Se la composizione non ha esattamente la forma dello schermo si centra,
+// lasciando un margine di sfondo (fino al 30% dello schermo, ma si preferisce restare sotto il 15%)
+function candidate(gruppo, W, H, g){
+  const ids = gruppo.map((_, i) => i), viste = new Set(), out = [];
+  for(let i = 0; i < PROVE; i++){
+    const t = alberoCaso(gruppo, mescola(ids), g);
+    let w = t.a * H + t.b, h = H;
+    if(w > W){ w = W; h = (W - t.b) / t.a; }
+    const vuoto = 1 - w * h / (W * H);
+    if(vuoto > .3) continue;
+    // tutto parte dal margine superiore: lo spazio che avanza in altezza resta sotto
+    const pezzi = giustifica(piazza(t, (W - w) / 2, 0, w, h, g, []), W);
+    const firma = pezzi.map(p => Math.round(p.l / 4) + ',' + Math.round(p.t / 4) + ',' + Math.round(p.w / 4)).join('|');
+    if(viste.has(firma)) continue;
+    viste.add(firma);
+    out.push({scarto: vuoto, lato: (W - w) / W, pezzi, aree: pezzi.map(p => p.w * p.h / (W * H))});
+  }
+  return out;
+}
+
+// per ogni casa, la composizione in cui è nettamente la più grande.
+// Tutte le schede restano nel formato della loro foto e nessuna si sovrappone:
+// quando la casa cresce, le altre si stringono e si spostano.
+// A parità, si preferisce la composizione che sposta meno le altre rispetto a quella di prima
+function pianoGruppo(gruppo, W, H, g){
+  const oriz = W >= H, minW = W * (oriz ? .19 : .3);
+  const cand = candidate(gruppo, W, H, g);
+  if(!cand.length) return null;
+  const piano = [];
+  let prima = null;
+  for(let s = 0; s < gruppo.length; s++){
+    // prima regola: la casa selezionata deve essere la più grande (almeno 1,3 volte ogni altra).
+    // Se nessuna composizione lo permette, si prende quella in cui lo è di più
+    const valutate = cand.map(c => ({c, dominio: c.aree[s] / Math.max(...c.aree.filter((_, i) => i !== s))}));
+    let buone = valutate.filter(v => v.dominio >= 1.3 && v.c.scarto <= .15);
+    if(!buone.length) buone = valutate.filter(v => v.dominio >= 1.3);
+    if(!buone.length){ const top = Math.max(...valutate.map(v => v.dominio)); buone = valutate.filter(v => v.dominio >= top * .95); }
+    let meglio = null;
+    for(const {c, dominio} of buone){
+      const strette = c.pezzi.reduce((t, p, i) => i === s ? t : t + Math.max(0, minW - p.w) / minW, 0);
+      let spostamento = 0;
+      if(prima) c.pezzi.forEach((p, i) => {
+        const q = prima[i];
+        spostamento += Math.hypot(p.l + p.w / 2 - q.l - q.w / 2, p.t + p.h / 2 - q.t - q.h / 2) / Math.hypot(W, H);
+      });
+      const voto = c.lato * 40 + c.scarto * 40 - Math.min(dominio, 2.2) - Math.min(c.aree[s], .42) * 6 + strette * 6 + spostamento * .8;
+      if(!meglio || voto < meglio.voto) meglio = {voto, pezzi: c.pezzi};
+    }
+    piano.push(meglio.pezzi);
+    prima = meglio.pezzi;
+  }
+  return piano;
+}
+
+// foto verticali su schermo orizzontale: nessun incastro le fa stare bene,
+// quindi stanno in fila. La selezionata è alta tutto lo schermo, le altre più basse
+function pianoFila(gruppo, W, H, g, ordine){
+  const m = gruppo.map(x => modello(x.r)), n = m.length;
+  const spazio = W - g * (n - 1) - m.reduce((t, v) => t + v.b, 0);
+  return gruppo.map((_, s) => {
+    const altri = m.reduce((t, v, i) => i === s ? t : t + v.a, 0);
+    let hs = H, ho = Math.min(H * .62, (spazio - m[s].a * hs) / altri);
+    if(ho < H * .5){ hs = spazio / (m[s].a + altri * .5); ho = hs * .5; }
+    const h = m.map((_, i) => i === s ? hs : ho);
+    const larghe = m.map((v, i) => v.a * h[i] + v.b);
+    let x = (W - larghe.reduce((t, v) => t + v, 0) - g * (n - 1)) / 2;
+    const pose = [];
+    (ordine ? ordine(s) : m.map((_, i) => i)).forEach(i => { pose[i] = {l: x, t: (H - h[i]) / 2, w: larghe[i], h: h[i]}; x += larghe[i] + g; });
+    return giustifica(pose, W);
+  });
+}
+
+let gruppoAttuale = [], piano = [], attuale = -1, area = null;
+
+function misure(){
+  const main = $('griglia'), R = main.getBoundingClientRect();
+  const g = Math.min(innerWidth, innerHeight) * .02;               // --gap
+  return {W: R.width - 2 * g, H: R.height - 2 * g, g};
+}
+
+// calcola le composizioni del gruppo per la misura attuale dello schermo
+function posiziona(){
+  area = misure();
+  const {W, H, g} = area;
+  C0 = Math.min(innerWidth, innerHeight) * .045;
+  const fila = W > H * 1.2 && gruppoAttuale.every(x => x.r < 1);
+  piano = SCHEMA !== 'mosaico' ? pianoNastro(gruppoAttuale, W, H, g)
+        : fila ? pianoFila(gruppoAttuale, W, H, g) : pianoGruppo(gruppoAttuale, W, H, g);
+  if(!piano){                                                      // rarissimo: colonne uguali, sempre le stesse
+    const col = W >= H ? 3 : 2, rig = Math.ceil(gruppoAttuale.length / col);
+    const w = (W - g * (col - 1)) / col, h = (H - g * (rig - 1)) / rig;
+    const fissa = gruppoAttuale.map((x, i) => { const m = modello(x.r); return {l: (i % col) * (w + g), t: Math.floor(i / col) * (h + g), w: Math.min(w, m.a * h + m.b), h}; });
+    piano = gruppoAttuale.map(() => fissa);
+  }
+}
+
+// mette una scheda larga w con l'angolo in (l, t): altezza, didascalia e scritte seguono da w.
+// Le frasi prendono la loro misura piena, o più piccola se non ci stanno intere in larghezza
+function metti(d, l, t, w){
+  const c = didascalia(w), spazio = (w - 1.1 * c) * .96;      // larghezza meno margini, distanza e QR
+  Object.assign(d.style, {left: l + 'px', top: t + 'px', width: w + 'px', height: altezza(d, w) + 'px'});
+  d.style.setProperty('--c', c + 'px');
+  const nome = Math.min(c * .165, spazio / d.natNome) + 'px';
+  d.righeNome.forEach(el => el.style.fontSize = nome);
+  d.prezzoEl.style.fontSize = Math.min(c * .28, spazio / d.natPrezzo) + 'px';
+  d.posa = {l, t, w};
+}
+
+// curva del movimento: parte piano, accelera, si posa morbida
+function bezier(x1, y1, x2, y2){
+  const B = (t, p1, p2) => 3 * p1 * t * (1 - t) * (1 - t) + 3 * p2 * t * t * (1 - t) + t * t * t;
+  return x => { let lo = 0, hi = 1, t = x; for(let i = 0; i < 24; i++){ t = (lo + hi) / 2; if(B(t, x1, x2) < x) lo = t; else hi = t; } return B(t, y1, y2); };
+}
+const curva = bezier(.7, 0, .2, 1), MUOVI = 900;
+
+// porta le schede nella composizione della casa n. Ogni scheda tiene sempre la forma
+// della sua foto: si spostano centro e larghezza, l'altezza segue
+let fotogramma = 0;
+function applica(n, anima){
+  cancelAnimationFrame(fotogramma);
+  const case_ = [...$('griglia').children], g = area.g;
+  const meta = piano[n].map(p => ({l: g + p.l, t: g + p.t, w: p.w}));
+  // la K e la scritta stanno sui bordi veri delle case: se la composizione è più stretta
+  // dello schermo, rientrano con lei (stesso movimento delle case)
+  const piede = $('piede'), sx = Math.min(...piano[n].map(p => p.l)), dx = Math.max(...piano[n].map(p => p.l + p.w));
+  [piede, $('testa')].forEach(f => {
+    f.style.transition = anima ? '' : 'none';
+    f.style.paddingLeft = g + sx + 'px';
+    f.style.paddingRight = g + area.W - dx + 'px';
+    if(!anima){ f.offsetWidth; f.style.transition = ''; }
+  });
+  const da = case_.map((d, i) => anima && d.posa ? d.posa : meta[i]);
+  const t0 = performance.now();
+  const passo = ora => {
+    const k = anima ? curva(Math.min(1, (ora - t0) / MUOVI)) : 1;
+    case_.forEach((d, i) => {
+      const A = da[i], B = meta[i];
+      const w = A.w + (B.w - A.w) * k;
+      const cx = A.l + A.w / 2 + (B.l + B.w / 2 - A.l - A.w / 2) * k;
+      const cy = A.t + altezza(d, A.w) / 2 + (B.t + altezza(d, B.w) / 2 - A.t - altezza(d, A.w) / 2) * k;
+      metti(d, cx - w / 2, cy - altezza(d, w) / 2, w);
+    });
+    if(k < 1) fotogramma = requestAnimationFrame(passo);
+  };
+  passo(t0);
+}
+
+// misura una volta le frasi di ogni scheda (si rifà quando arriva il font)
+function misuraTesti(){
+  [...$('griglia').children].forEach(d => {
+    d.natNome = Math.max(...d.righeNome.map(el => larghezzaTesto(el.textContent, 500)));
+    d.natPrezzo = larghezzaTesto(d.prezzoEl.textContent, 500);
+  });
+}
+
+function disegna(gruppo){
+  gruppoAttuale = gruppo;
+  const griglia = $('griglia');
+  griglia.textContent = '';
+  griglia.append(...gruppo.map(x => {
+    const d = document.createElement('div'); d.className = 'casa';
+    const img = document.createElement('div'); img.className = 'img';
+    img.style.backgroundImage = 'url("' + x.img + '")';
+    const tx = document.createElement('div'); tx.className = 'testo';
+    const h2 = document.createElement('h2'); h2.className = 'gruppo';
+    h2.append(...righe(maiuscola(x.titolo)).map(spanRiga));
+    const p = document.createElement('div'); p.className = 'prezzo riga'; p.textContent = x.prezzo;
+    const sc = document.createElement('div'); sc.className = 'scritte'; sc.append(h2, p);
+    const qr = document.createElement('div'); qr.className = 'qr';
+    if(window.qrcode){ const q = qrcode(0, 'M'); q.addData(x.url); q.make(); qr.innerHTML = qrSvg(q, '#222'); }
+    tx.append(sc, qr); d.append(img, tx);
+    if(nuovo(x)){ const b = document.createElement('div'); b.className = 'nuovo'; b.textContent = 'NUOVO'; img.append(b); }
+    d.dati = x; d.righeNome = [...h2.children]; d.prezzoEl = p;
+    return d;
+  }));
+  misuraTesti();
+  posiziona();
+  applica(0, false);
+}
+
+let corsaAnim = null;
+function seleziona(n, anima){
+  const case_ = [...$('griglia').children];
+  if(!case_[n]) return;
+  applica(n, anima);
+  case_.forEach((d, i) => d.classList.toggle('on', i === n));
+  // la barra in alto riparte a ogni casa
+  if(corsaAnim) corsaAnim.cancel();
+  corsaAnim = $('corsa').firstChild.animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], {duration: SECONDI * 1000, fill:'forwards'});
+}
+
+// QR senza fondo: solo i moduli, nel colore dato
+function qrSvg(q, colore){
+  const n = q.getModuleCount();
+  let d = '';
+  for(let y = 0; y < n; y++) for(let x = 0; x < n; x++) if(q.isDark(y, x)) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="' + colore + '" d="' + d + '"/></svg>';
+}
+
+// cambio di misura della finestra: si rifà tutto quando la misura si è assestata.
+// Si confronta la misura vera del mosaico (non quella annunciata dalla finestra,
+// che a volte arriva prima che la pagina sia davvero ridisegnata)
+let attesa;
+function rifai(){
+  clearTimeout(attesa);
+  attesa = setTimeout(() => {
+    dicitura();
+    if(!gruppoAttuale.length || !area) return;
+    const ora = misure();
+    if(Math.abs(ora.W - area.W) < 1 && Math.abs(ora.H - area.H) < 1) return;
+    posiziona();
+    if(attuale >= 0) seleziona(attuale, false);
+  }, 150);
+}
+addEventListener('resize', rifai);
+if(window.ResizeObserver) new ResizeObserver(rifai).observe($('griglia'));
+// "AGENZIA / IMMOBILIARE" alta quanto il logo: due righe della stessa larghezza,
+// prima maiuscola sul bordo alto del marchio, ultima base sul bordo basso
+function dicitura(){
+  const logo = document.querySelector('#piede img'), svg = $('dicitura');
+  const H = logo.getBoundingClientRect().height;
+  if(!H) return;
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = '600 100px Mulish';
+  const cap = (ctx.measureText('H').actualBoundingBoxAscent || 70.5) / 100;  // altezza maiuscola in em (Mulish: 0,705)
+  const c = H / 2.6;                                                // maiuscola; interlinea = 0,6 maiuscole
+  const f = c / cap;
+  ctx.font = '600 ' + f + 'px Mulish';
+  const larga = ctx.measureText('IMMOBILIARE').width + f * .12 * 10;  // la riga lunga, un filo spaziata
+  const [a, b] = svg.querySelectorAll('text');
+  svg.setAttribute('width', larga); svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', '0 0 ' + larga + ' ' + H);
+  [[a, c], [b, H]].forEach(([t, y]) => {
+    t.setAttribute('x', 0); t.setAttribute('y', y);
+    t.setAttribute('font-size', f);
+    t.setAttribute('textLength', larga); t.setAttribute('lengthAdjust', 'spacing');
+  });
+}
+document.querySelector('#piede img').addEventListener('load', dicitura);
+if(document.fonts) document.fonts.ready.then(dicitura);
+dicitura();
+
+// il font Mulish arriva dopo: quando c'è, si rimisurano le righe
+if(document.fonts) document.fonts.ready.then(() => { if(gruppoAttuale.length){ misuraTesti(); applica(Math.max(attuale, 0), false); } });
+
+/* ---------- schermata AGENZIA IMMOBILIARE ----------
+   Stesse regole della scritta del piede: Mulish 600, maiuscole spaziate di 0,12 em, righe giustificate
+   da margine a margine; in altezza la prima maiuscola parte dal margine alto, l'ultima riga poggia su quello basso.
+   Tre ipotesi, ?scritta=1|2|3 (scelta il 2026-12-22: la 2, scia):
+     1  righe    «AGENZIA IMMOBILIARE» su ogni riga; arrivano dall'alto una dopo l'altra, poi spariscono nello stesso ordine
+     2  scia     le stesse righe, bianche sul celeste: arrivano tenui, una luce le accende a turno scendendo, resta la centrale
+     3  eco      il blocco del piede (AGENZIA sopra, IMMOBILIARE sotto) a tutta larghezza, ripetuto verso l'alto
+                 sempre più tenue, come un'eco; arriva dal basso */
+const SCRITTA = ['1', '2', '3'].includes(opzioni.get('scritta')) ? Number(opzioni.get('scritta')) : 2;   // scelta: 2 scia
+const OGNI = Math.max(1, Number(opzioni.get('ogni')) || 3);           // ogni quanti gruppi uno stacco: logo e scritta a turno
+
+function preparaScritta(tipo){
+  const W = innerWidth, H = innerHeight, m = Math.min(W, H) * .02;    // stesso margine del mosaico
+  const L = W - 2 * m, A = H - 2 * m;
+  ctxMisura.font = '600 100px Mulish';
+  const cap = (ctxMisura.measureText('H').actualBoundingBoxAscent || 70.5) / 100;
+  const righe = [];
+  if(tipo === 3){
+    const f = L / (larghezzaTesto('IMMOBILIARE', 600) + .12 * 10), c = f * cap;
+    const blocco = 2.6 * c, spazio = 1.2 * c;                          // nel blocco interlinea 0,6 maiuscole, come nel piede
+    const n = Math.max(1, Math.floor((A + spazio) / (blocco + spazio)));
+    const passo = n > 1 ? (A - blocco) / (n - 1) : 0;
+    for(let i = 0; i < n; i++){
+      const alto = m + i * passo, eco = n - 1 - i;                     // eco 0 = il blocco in basso
+      righe.push({testo: 'AGENZIA', y: alto + c, f, eco});
+      righe.push({testo: 'IMMOBILIARE', y: alto + blocco, f, eco});
+    }
+  }else{
+    const f = L / (larghezzaTesto('AGENZIA IMMOBILIARE', 600) + .12 * 18), c = f * cap;
+    const n = Math.max(1, Math.floor((A + .6 * c) / (1.6 * c)));
+    const passo = n > 1 ? (A - c) / (n - 1) : 0;
+    for(let i = 0; i < n; i++) righe.push({testo: 'AGENZIA IMMOBILIARE', y: m + c + i * passo, f});
+  }
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  righe.forEach(rg => {
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', m); t.setAttribute('y', rg.y); t.setAttribute('font-size', rg.f);
+    t.setAttribute('textLength', L); t.setAttribute('lengthAdjust', 'spacing');
+    t.textContent = rg.testo; t.style.opacity = 0;
+    svg.append(t); rg.el = t;
+  });
+  const box = $('scritta');
+  box.className = 'tipo' + tipo + (box.classList.contains('on') ? ' on' : '');
+  box.textContent = '';
+  box.append(svg);
+  return righe;
+}
+
+// anima le righe e dice quanto dura tutto (ms)
+function animaScritta(tipo, righe){
+  const n = righe.length;
+  const va = (el, da, a, delay, duration, easing = 'ease-in-out') =>
+    el.animate([{opacity: da}, {opacity: a}], {delay, duration, easing, fill: 'forwards'});
+  if(tipo === 1){
+    righe.forEach((rg, i) => {
+      va(rg.el, 0, 1, i * 1500 / n, 550, 'ease-out');
+      va(rg.el, 1, 0, 3400 + i * 900 / n, 450, 'ease-in');
+    });
+    return 3400 + 900 + 450;
+  }
+  if(tipo === 2){
+    const tenue = .18, centro = Math.floor((n - 1) / 2);
+    righe.forEach((rg, i) => {
+      va(rg.el, 0, tenue, i * 900 / n, 450);
+      rg.el.animate([{opacity: tenue}, {opacity: 1, offset: .35}, {opacity: tenue}],
+        {delay: 1000 + i * 1600 / n, duration: 750, easing: 'ease-in-out', fill: 'forwards'});
+      if(i === centro) va(rg.el, tenue, 1, 3400, 500);
+      va(rg.el, i === centro ? 1 : tenue, 0, 4500, 450, 'ease-in');
+    });
+    return 4500 + 450;
+  }
+  // 3: dal basso verso l'alto, ogni eco più tenue; poi si richiude dall'alto
+  righe.forEach((rg, i) => {
+    const dalBasso = n - 1 - i, o = Math.pow(.62, rg.eco);
+    va(rg.el, 0, o, dalBasso * 1700 / n, 600, 'ease-out');
+    va(rg.el, o, 0, 3700 + i * 800 / n, 400, 'ease-in');
+  });
+  return 3700 + 800 + 400;
+}
+
+async function mostraScritta(tipo){
+  const righe = preparaScritta(tipo);
+  $('scritta').classList.add('on');
+  await aspetta(animaScritta(tipo, righe) + 150);
+  $('scritta').classList.remove('on');
+  await aspetta(300);
+}
+
+/* ---------- aggiornamento automatico ----------
+   A ogni stacco la pagina controlla se online ne è uscita una versione nuova; se sì si ricarica
+   mentre lo stacco copre lo schermo. Dentro la cornice di index.html la ricarica la fa la cornice,
+   così lo schermo intero resta. */
+let firma = null;
+async function firmaPagina(){
+  try{
+    const r = await fetch(location.pathname + '?versione=' + Date.now(), {cache: 'no-store'});
+    if(!r.ok) return null;
+    const t = await r.text();
+    let h = 0;
+    for(let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+    return h;
+  }catch(e){ return null; }
+}
+async function versioneNuova(){
+  const f = await firmaPagina();
+  if(f === null) return false;
+  if(firma === null){ firma = f; return false; }
+  return f !== firma;
+}
+function ricarica(){
+  if(window.parent !== window && typeof parent.ricarica === 'function') parent.ricarica();
+  else location.reload();
+  return new Promise(() => {});                                    // da qui non si va avanti
+}
+firmaPagina().then(f => { if(firma === null) firma = f; });
+
+// stacco tra i gruppi: una volta il logo, la volta dopo la scritta
+let turnoStacco = 0;
+async function intermezzo(){
+  attuale = -1;
+  const nuova = versioneNuova();
+  if(turnoStacco++ % 2 === 0){
+    $('stacco').classList.add('on');
+    await aspetta(2000);
+    if(await nuova) return ricarica();
+    $('stacco').classList.remove('on');
+  }else{
+    await mostraScritta(SCRITTA);
+    if(await nuova) return ricarica();
+  }
+}
+
+let gruppiVisti = 0;
+async function giro(){
+  await leggi();
+  coda = mescola(lista);
+  scorte = {orizzontali: [], verticali: []};
+  let gruppo = await prossimoGruppo();
+  if(!gruppo.length){ await aspetta(10000); return giro(); }
+  while(gruppo.length){
+    disegna(gruppo);
+    seleziona(0, false);
+    $('griglia').classList.remove('via');
+    // il gruppo dopo si scarica mentre questo è a video
+    const dopo = prossimoGruppo();
+    for(let n = 0; n < gruppo.length; n++){
+      attuale = n;
+      if(n) seleziona(n, true);
+      await aspetta(SECONDI * 1000);
+    }
+    $('griglia').classList.add('via');
+    await aspetta(600);
+    gruppo = await dopo;
+    // ogni OGNI gruppi uno stacco (logo e scritta a turno); a fine giro sempre, poi dati riletti e ordine nuovo
+    if(++gruppiVisti % OGNI === 0 || !gruppo.length) await intermezzo();
+  }
+  giro();
+}
+
+// Doppio clic = schermo intero
+// dentro la cornice di index.html lo schermo intero va alla cornice, così resta anche quando la pagina si aggiorna
+addEventListener('dblclick', () => {
+  let radice = document.documentElement;
+  try{ if(window.parent !== window) radice = parent.document.documentElement; }catch(e){}
+  radice.requestFullscreen();
+});
+// ?solo=scritta: solo la schermata della scritta, in ciclo (per confrontare le ipotesi)
+if(opzioni.get('solo') === 'scritta'){
+  (async () => {
+    if(document.fonts) await document.fonts.ready;
+    for(;;){ await mostraScritta(SCRITTA); await aspetta(900); }
+  })();
+}else giro();
+</script>
+</body>
+</html>

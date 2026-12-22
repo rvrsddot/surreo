@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Legge gli immobili in vendita da kiamaimmobiliare.com e scrive data/immobili.json."""
 import html, json, re, sys, time, urllib.request
+from datetime import date
 from http.cookiejar import CookieJar
 from pathlib import Path
 
@@ -8,6 +9,8 @@ SITO = "https://www.kiamaimmobiliare.com"
 ELENCO = SITO + "/immobili-in-vendita/"
 MAX_FOTO = 6
 OUT = Path(__file__).parent / "data" / "immobili.json"
+# giorno in cui ogni annuncio è comparso la prima volta: serve al ledwall per segnare i nuovi
+VISTI = Path(__file__).parent / "data" / "visti.json"
 
 web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
 web.addheaders = [("User-Agent", "Mozilla/5.0 (ledwall KIAMA)"), ("Referer", ELENCO)]
@@ -98,7 +101,13 @@ def main():
     if not immobili or len(link) < totale * 0.95:
         sys.exit(f"Lettura incompleta ({len(immobili)} schede, {len(link)}/{totale} link): non aggiorno.")
     OUT.write_text(json.dumps(immobili, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(immobili)} immobili salvati (sul sito: {totale})")
+    visti = json.loads(VISTI.read_text(encoding="utf-8")) if VISTI.exists() else {}
+    oggi = date.today().isoformat()
+    nuovi = [x["url"] for x in immobili if x["url"] not in visti]
+    for url in nuovi:
+        visti[url] = oggi
+    VISTI.write_text(json.dumps(dict(sorted(visti.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(immobili)} immobili salvati (sul sito: {totale}), {len(nuovi)} nuovi")
 
 
 main()
