@@ -166,7 +166,7 @@
   <div class="r">
     <span class="stato mono" id="stato">Tutto pubblicato</span>
     <a class="btn mono" href="/kiama-ledwall/" target="_blank" rel="noopener">Ledwall ↗</a>
-    <button class="btn btn--k mono" id="aggiorna" disabled>Aggiorna ledwall ↻</button>
+    <button class="btn btn--k mono" id="aggiorna">Aggiorna ledwall ↻</button>
   </div>
 </header>
 
@@ -185,7 +185,7 @@
   </div>
   <label class="cerca"><span>Cerca</span><input type="search" id="cerca" placeholder="nome, zona, codice, prezzo"></label>
 </div>
-<p class="prova mono">Versione di prova · le scelte restano in questo browser e non arrivano ancora agli schermi</p>
+<p class="prova mono">«Aggiorna ledwall» aggiorna il ledwall aperto in questo browser, su questo computer</p>
 
 <main class="corpo g12">
   <ol class="lista" id="lista"></ol>
@@ -199,7 +199,8 @@
 const $ = id => document.getElementById(id);
 const FORMATI = {'': null, '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9};
 const NOMI = {'': 'Originale', '1:1': '1:1', '4:5': '4:5', '16:9': '16:9'};
-const CHIAVE = 'kiama.ledwall.setup';                          // PROVA: per ora le scelte restano in questo browser
+const CHIAVE = 'kiama.ledwall.setup';                          // scelte in corso, salvate in questo browser
+const PUBBLICATO = 'kiama.ledwall.pubblicato';                 // quelle che il ledwall usa: scritte da «Aggiorna ledwall»
 
 /* ---------- password ---------- */
 const PASSWORD = '1';
@@ -280,7 +281,6 @@ function conta(){
   const n = Object.keys(scelte).filter(u => lista.some(x => x.url === u)).length;
   $('conta').textContent = lista.length + ' annunci · ' + n + ' sistemati';
   $('stato').textContent = daPubblicare ? daPubblicare + (daPubblicare === 1 ? ' modifica' : ' modifiche') + ' da pubblicare' : 'Tutto pubblicato';
-  $('aggiorna').disabled = !daPubblicare;
 }
 async function miniatura(el, x){
   const s = scelta(x), url = x.foto[s.foto] || x.foto[0], R = await formatoFoto(url), c = ritaglio(s, R);
@@ -470,13 +470,14 @@ document.querySelectorAll('.filtri button').forEach(b => b.addEventListener('cli
 }));
 $('cerca').addEventListener('input', disegnaLista);
 
-/* ---------- aggiorna (prova: il collegamento al ledwall non c'è ancora) ---------- */
+/* ---------- aggiorna: passa le scelte al ledwall aperto in questo browser, che riparte subito ---------- */
 $('aggiorna').addEventListener('click', () => {
+  try { localStorage.setItem(PUBBLICATO, JSON.stringify({quando: Date.now(), scelte})); } catch (e) {}
   daPubblicare = 0; salva(); conta();
   const ora = new Date().toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'});
-  $('stato').textContent = 'Pubblicato alle ' + ora;
+  $('stato').textContent = 'Ledwall aggiornato alle ' + ora;
   const a = $('avviso');
-  a.textContent = 'Versione di prova · le scelte sono salvate in questo browser; il collegamento agli schermi del ledwall arriva nel prossimo passaggio.';
+  a.textContent = 'Ledwall aggiornato · la pagina del ledwall aperta in questo browser riparte subito con le nuove scelte.';
   a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 3800);
 });
 

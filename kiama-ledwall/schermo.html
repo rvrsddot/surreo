@@ -165,11 +165,47 @@ function carica(src){
 // nel mosaico un riquadro può prendere mezzo schermo: foto grande,
 // la piccola del sito (650 px) solo sui telefoni
 const piccolo = Math.min(innerWidth, innerHeight) < 600;
+/* ---------- scelte dal setup ----------
+   «Aggiorna ledwall» nella pagina di setup (stesso browser) scrive qui, per ogni annuncio,
+   la foto di copertina, il formato (1:1, 4:5, 16:9) e il ritaglio. Il ledwall si ricarica subito e le usa. */
+const PUBBLICATO = 'kiama.ledwall.pubblicato';
+const FORMATI = {'1:1': 1, '4:5': .8, '16:9': 16 / 9};
+let scelteLed = {};
+function leggiScelte(){
+  let dati = {};
+  try{ dati = (JSON.parse(localStorage.getItem(PUBBLICATO)) || {}).scelte || {}; }catch(e){ dati = {}; }
+  // si accettano solo numeri e formati noti
+  const num = (v, a, b, d) => (typeof v === 'number' && v >= a && v <= b) ? v : d;
+  scelteLed = {};
+  for(const url in dati){
+    const v = dati[url] || {};
+    scelteLed[url] = {foto: Math.round(num(v.foto, 0, 20, 0)), formato: FORMATI[v.formato] ? v.formato : '',
+      zoom: num(v.zoom, 1, 4, 1), cx: num(v.cx, 0, 1, .5), cy: num(v.cy, 0, 1, .5)};
+  }
+}
+// riquadro del ritaglio in frazioni della foto (stesso calcolo del setup)
+function ritaglio(s, R){
+  const F = FORMATI[s.formato];
+  if(!F) return null;
+  let w, h;
+  if(F / R >= 1){ w = 1; h = R / F; }else{ h = 1; w = F / R; }
+  w /= s.zoom; h /= s.zoom;
+  return {x: Math.min(Math.max(s.cx - w / 2, 0), 1 - w), y: Math.min(Math.max(s.cy - h / 2, 0), 1 - h), w, h, F};
+}
+addEventListener('storage', e => { if(e.key === PUBBLICATO) ricarica(); });
+
+// la copertina scelta nel setup (altrimenti la prima foto), già ritagliata nel formato scelto
 const primaFoto = x => {
-  const src = x.foto && x.foto[0];
+  const s = scelteLed[x.url];
+  const k = s && x.foto && x.foto[s.foto] ? s.foto : 0;
+  const src = x.foto && x.foto[k];
   if(!src) return Promise.resolve(null);
-  if(!piccolo) return carica(src);
-  return carica(src.replace('/foto/', '/foto/thumb/')).then(s => s || carica(src));
+  const f = !piccolo ? carica(src) : carica(src.replace('/foto/', '/foto/thumb/')).then(t => t || carica(src));
+  return f.then(t => {
+    if(!t || !s) return t;
+    const c = ritaglio(s, t.r);
+    return c ? {src: t.src, r: c.F, taglio: c} : t;
+  });
 };
 
 // prende i prossimi annunci della coda finché non ne ha 6 con la foto
@@ -183,7 +219,7 @@ async function prossimoGruppo(){
     if(!coda.length) break;
     const pezzi = coda.splice(0, QUANTE);
     const foto = await Promise.all(pezzi.map(primaFoto));
-    pezzi.forEach((x, i) => { if(foto[i]) scorte[formato(foto[i].r)].push({...x, img: foto[i].src, r: foto[i].r}); });
+    pezzi.forEach((x, i) => { if(foto[i]) scorte[formato(foto[i].r)].push({...x, img: foto[i].src, r: foto[i].r, taglio: foto[i].taglio}); });
   }
   // fine giro: gli avanzi. Se insieme stanno in un gruppo si uniscono, altrimenti un formato alla volta
   const o = scorte.orizzontali, v = scorte.verticali;
@@ -478,6 +514,11 @@ function disegna(gruppo){
     const d = document.createElement('div'); d.className = 'casa';
     const img = document.createElement('div'); img.className = 'img';
     img.style.backgroundImage = 'url("' + x.img + '")';
+    if(x.taglio){
+      const c = x.taglio;
+      img.style.backgroundSize = (100 / c.w) + '% ' + (100 / c.h) + '%';
+      img.style.backgroundPosition = (c.w < 1 ? c.x / (1 - c.w) * 100 : 0) + '% ' + (c.h < 1 ? c.y / (1 - c.h) * 100 : 0) + '%';
+    }
     const tx = document.createElement('div'); tx.className = 'testo';
     const h2 = document.createElement('h2'); h2.className = 'gruppo';
     h2.append(...righe(maiuscola(x.titolo)).map(spanRiga));
@@ -695,6 +736,7 @@ async function intermezzo(){
 
 let gruppiVisti = 0;
 async function giro(){
+  leggiScelte();
   await leggi();
   coda = mescola(lista);
   scorte = {orizzontali: [], verticali: []};
