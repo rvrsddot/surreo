@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Setup ledwall · KIAMA Immobiliare · SURREO</title>
+<link rel="stylesheet" href="/assets/fonts/surreo.css">
+<link rel="stylesheet" href="/bn/bn.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  /* SURREO B/N: stessi font, colori e griglia a 12 colonne del sito.
+     L'anteprima «Sul ledwall» usa invece l'aspetto del ledwall KIAMA. */
+  :root{--celestino:#ccd9df;--blu:#849fad;--scuro:#222;--line:1px solid var(--k);--soft:1px solid rgba(10,10,10,.18)}
+  body{background:var(--w)}
+  .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+  .btn{appearance:none;display:inline-flex;align-items:center;gap:8px;border:var(--line);background:none;padding:7px 11px;cursor:pointer;white-space:nowrap}
+  .btn:hover{background:var(--k);color:var(--w)}
+  .btn--k{background:var(--k);color:var(--w)}
+  .btn--k:hover{background:none;color:var(--k)}
+  .btn[disabled]{opacity:.35;pointer-events:none}
+
+  /* ---------- password ---------- */
+  #cancello{position:fixed;inset:0;z-index:50;background:var(--k);color:var(--w);display:flex;flex-direction:column;padding:14px var(--pad) var(--pad)}
+  #cancello[hidden]{display:none}
+  .cn-top{display:flex;justify-content:space-between;align-items:center}
+  .cn-top b{font:900 15px/1 var(--sans);font-variation-settings:"wdth" 151;letter-spacing:.02em}
+  .cn-top span{color:var(--g)}
+  .cn-c{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-content:center}
+  .cn-c h1{grid-column:1/8;font:400 clamp(48px,7.4vw,112px)/.88 var(--sans);letter-spacing:-.035em}
+  .cn-c form{grid-column:8/13;align-self:end;display:flex;border:1px solid rgba(255,255,255,.5)}
+  .cn-c label{flex:1;display:flex;align-items:center;gap:10px;padding:0 10px;min-width:0}
+  .cn-c label span{color:var(--g)}
+  .cn-c input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--w);font:400 15px var(--mono);padding:10px 0;letter-spacing:.2em}
+  .cn-c form button{appearance:none;border:0;background:var(--w);color:var(--k);padding:0 14px;cursor:pointer;text-transform:uppercase}
+  .cn-c p{grid-column:8/13;color:var(--g);margin-top:10px;min-height:1.4em}
+  .cn-c.no form{animation:no .35s}
+  @keyframes no{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+  /* ---------- testata ---------- */
+  .top{align-items:center;padding:14px var(--pad);border-bottom:var(--line)}
+  .top .logo{grid-column:1/4;font:900 15px/1 var(--sans);font-variation-settings:"wdth" 151;letter-spacing:.02em}
+  .top .cnt{grid-column:4/8;color:var(--g)}
+  .top .r{grid-column:8/13;display:flex;justify-content:flex-end;align-items:center;gap:10px}
+  .top .stato{color:var(--g);text-align:right}
+  .head{padding:clamp(28px,5vh,56px) var(--pad) clamp(20px,3vh,32px);align-items:end}
+  .head h1{grid-column:1/7;font:400 clamp(48px,7vw,104px)/.86 var(--sans);letter-spacing:-.035em}
+  .head p{grid-column:8/13;font:400 clamp(14px,1.1vw,17px)/1.45 var(--sans);max-width:46ch}
+
+  /* barra comandi: riga piena */
+  .barra{align-items:stretch;border-top:var(--line);border-bottom:var(--line);margin:0 var(--pad)}
+  .barra > *{display:flex;align-items:center;padding:9px 0}
+  .barra .n{grid-column:1/4}
+  .barra .filtri{grid-column:4/8;gap:6px}
+  .barra .filtri button{appearance:none;background:none;border:var(--soft);padding:4px 8px;cursor:pointer;text-transform:uppercase;font:inherit}
+  .barra .filtri button.on{background:var(--k);color:var(--w);border-color:var(--k)}
+  .barra .cerca{grid-column:8/13;gap:10px;border-left:var(--line);padding-left:12px}
+  .barra .cerca input{flex:1;min-width:0;border:0;background:none;outline:0;font:400 14px var(--sans)}
+
+  /* ---------- elenco + editor ---------- */
+  .corpo{padding:0 var(--pad) var(--pad)}
+  .lista{grid-column:1/6;list-style:none;border-right:var(--line);padding-right:var(--gut)}
+  .lista li + li{border-top:var(--soft)}
+  .voce{appearance:none;width:100%;background:none;border:0;cursor:pointer;text-align:left;display:grid;
+    grid-template-columns:26px 64px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:10px 6px 10px 0}
+  .voce:hover{background:rgba(10,10,10,.04)}
+  .voce.on{background:var(--k);color:var(--w)}
+  .voce .i{color:var(--g)}
+  .voce .mini{width:64px;height:64px;display:flex;align-items:center;justify-content:center}
+  .voce .t{font:400 14px/1.25 var(--sans);min-width:0}
+  .voce .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .voce .t span{color:var(--g)}
+  .voce .s{text-align:right;line-height:1.5}
+  .voce .s em{display:block;font-style:normal;color:var(--g)}
+  .voce.on .s em,.voce.on .t span,.voce.on .i{color:rgba(244,244,241,.6)}
+  .vuoto{padding:24px 0;color:var(--g)}
+
+  .ed{grid-column:6/13;position:sticky;top:0;align-self:start;padding:16px 0 24px;display:grid;
+    grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:var(--gut);row-gap:18px}
+  .ed .eh{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--gut);align-items:end;border-bottom:var(--soft);padding-bottom:14px}
+  .ed .eh .mono{grid-column:1/-1;color:var(--g);margin-bottom:6px}
+  .ed .eh h2{font:400 clamp(22px,2vw,30px)/1.05 var(--sans);letter-spacing:-.015em}
+  .ed .eh h2 .it{font-size:1.06em}
+  .ed .eh .pr{font:600 clamp(18px,1.6vw,24px)/1 var(--sans);text-align:right}
+  .ed .eh a{grid-column:1/-1;margin-top:8px;color:var(--g)}
+  .ed .eh a:hover{color:var(--k)}
+  .sez > .mono{display:block;color:var(--g);margin-bottom:8px}
+  .sez > .mono b{color:var(--k);font-weight:400;margin-right:6px}
+  .sez--piena{grid-column:1/-1}
+  .foto{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .foto button{appearance:none;position:relative;border:0;padding:0;cursor:pointer;aspect-ratio:4/3;background:#ddd center/cover no-repeat;outline:1px solid transparent;outline-offset:2px}
+  .foto button span{position:absolute;left:4px;top:4px;background:var(--w);padding:1px 4px}
+  .foto button.on{outline:2px solid var(--k)}
+  .foto button.on span{background:var(--k);color:var(--w)}
+  .fmt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:var(--line)}
+  .fmt button{appearance:none;background:none;border:0;padding:9px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-transform:uppercase;font:inherit}
+  .fmt button + button{border-left:var(--line)}
+  .fmt button i{display:block;border:1px solid currentColor;height:22px}
+  .fmt button.on{background:var(--k);color:var(--w)}
+
+  /* ritaglio: la foto intera, il riquadro si sposta trascinandolo, la rotella o il cursore lo ingrandiscono */
+  .palco{position:relative;display:flex;justify-content:center;align-items:center;background:#e6e6e2;padding:12px;user-select:none;touch-action:none}
+  .pic{position:relative;overflow:hidden}
+  .pic img{display:block;width:100%;height:100%;pointer-events:none}
+  .box{position:absolute;cursor:move;box-shadow:0 0 0 9999px rgba(10,10,10,.55);outline:1.5px solid var(--w)}
+  .box::before,.box::after{content:'';position:absolute;pointer-events:none;border:0 solid rgba(255,255,255,.55)}
+  .box::before{left:33.33%;right:33.33%;top:0;bottom:0;border-left-width:1px;border-right-width:1px}
+  .box::after{top:33.33%;bottom:33.33%;left:0;right:0;border-top-width:1px;border-bottom-width:1px}
+  .pic.orig .box{display:none}
+  .pic.orig{cursor:crosshair}
+  .zoom{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .zoom input{flex:1;accent-color:var(--k)}
+  .zoom.off{opacity:.35;pointer-events:none}
+
+  /* anteprima con l'aspetto del ledwall */
+  .led{background:var(--celestino);padding:14px;border-radius:4px}
+  .card{position:relative;border-radius:8px;overflow:hidden;font-family:Mulish,system-ui,sans-serif;font-weight:500;color:var(--scuro)}
+  .card::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border:2px solid var(--blu);border-radius:inherit;pointer-events:none}
+  .card .img{background:#bbb no-repeat}
+  .card .tx{display:flex;align-items:center;gap:10px;padding:9px 11px}
+  .card .sc{flex:1;min-width:0}
+  .card h3{font:500 12px/1.2 Mulish,system-ui,sans-serif}
+  .card h3 span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .p{font:500 19px/1 Mulish,system-ui,sans-serif;margin-top:5px}
+  .card .qr{flex:none;width:42px;height:42px}
+  .card .qr svg{display:block;width:100%;height:100%}
+  .led-nota{color:var(--g);margin-top:8px}
+
+  .cmd{grid-column:1/-1;display:flex;gap:8px;border-top:var(--soft);padding-top:14px}
+  .cmd .sp{flex:1}
+  .cmd .salvato{align-self:center;color:var(--g)}
+
+  .prova{margin:10px var(--pad) 0;color:var(--g)}
+  .avviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:40;background:var(--k);color:var(--w);padding:10px 14px;transition:.3s;max-width:min(560px,90vw)}
+  .avviso.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .top .cnt{display:none}.top .logo{grid-column:1/5}.top .r{grid-column:5/13}
+    .head h1,.head p{grid-column:1/-1}.head p{margin-top:14px}
+    .barra .n{grid-column:1/7}.barra .filtri{grid-column:7/13;justify-content:flex-end}.barra .cerca{grid-column:1/-1;border-left:0;border-top:var(--line);padding-left:0}
+    .lista{grid-column:1/-1;border-right:0;padding-right:0;order:2}
+    .ed{grid-column:1/-1;position:static;grid-template-columns:minmax(0,1fr)}
+    .cn-c h1,.cn-c form,.cn-c p{grid-column:1/-1}.cn-c form{margin-top:28px}
+  }
+</style>
+</head>
+<body>
+
+<!-- password: chi arriva qui senza essere passato dal menu la deve scrivere -->
+<div id="cancello" hidden>
+  <div class="cn-top"><b>SURREO</b><span class="mono">Ledwall · KIAMA Immobiliare</span></div>
+  <div class="cn-c" id="cnC">
+    <h1>Setup <span class="it">ledwall</span></h1>
+    <form id="cnF" autocomplete="off">
+      <label><span class="mono">Password</span><input type="password" id="cnIn" aria-label="Password" autocomplete="current-password"></label>
+      <button type="submit" class="mono">Entra →</button>
+    </form>
+    <p class="mono" id="cnErr" aria-live="polite"></p>
+  </div>
+</div>
+
+<header class="top g12">
+  <a class="logo" href="/">SURREO</a>
+  <span class="cnt mono">Ledwall · KIAMA Immobiliare</span>
+  <div class="r">
+    <span class="stato mono" id="stato">Tutto pubblicato</span>
+    <a class="btn mono" href="/kiama-ledwall/" target="_blank" rel="noopener">Ledwall ↗</a>
+    <button class="btn btn--k mono" id="aggiorna" disabled>Aggiorna ledwall ↻</button>
+  </div>
+</header>
+
+<section class="head g12">
+  <h1>Setup <span class="it">ledwall</span></h1>
+  <p>Per ogni annuncio scegli la foto di copertina e come ritagliarla: originale, quadrata 1:1, verticale 4:5 o orizzontale 16:9.
+     Quando hai finito premi «Aggiorna ledwall»: gli schermi si aggiornano da soli in circa un minuto.</p>
+</section>
+
+<div class="barra g12 mono">
+  <span class="n" id="conta">—</span>
+  <div class="filtri" role="group" aria-label="Filtro">
+    <button type="button" data-f="tutti" class="on">Tutti</button>
+    <button type="button" data-f="da">Da sistemare</button>
+    <button type="button" data-f="ok">Sistemati</button>
+  </div>
+  <label class="cerca"><span>Cerca</span><input type="search" id="cerca" placeholder="nome, zona, codice, prezzo"></label>
+</div>
+<p class="prova mono">Versione di prova · le scelte restano in questo browser e non arrivano ancora agli schermi</p>
+
+<main class="corpo g12">
+  <ol class="lista" id="lista"></ol>
+  <section class="ed" id="ed" aria-live="polite"></section>
+</main>
+
+<div class="avviso mono" id="avviso"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const FORMATI = {'': null, '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9};
+const NOMI = {'': 'Originale', '1:1': '1:1', '4:5': '4:5', '16:9': '16:9'};
+const CHIAVE = 'kiama.ledwall.setup';                          // PROVA: per ora le scelte restano in questo browser
+
+/* ---------- password ---------- */
+const PASSWORD = '1';
+const sbloccato = () => { try { return sessionStorage.getItem('kiama.ledwall') === 'ok'; } catch (e) { return false; } };
+if(!sbloccato()){
+  $('cancello').hidden = false;
+  setTimeout(() => $('cnIn').focus(), 50);
+}
+$('cnF').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('cnIn').value;
+  if(v !== PASSWORD){
+    $('cnErr').textContent = v ? 'Password errata' : 'Scrivi la password';
+    const c = $('cnC'); c.classList.remove('no'); void c.offsetWidth; c.classList.add('no');
+    $('cnIn').select(); return;
+  }
+  try { sessionStorage.setItem('kiama.ledwall', 'ok'); } catch (err) {}
+  $('cancello').hidden = true;
+});
+
+/* ---------- dati ---------- */
+let lista = [], scelte = {}, filtro = 'tutti', attuale = 0, daPubblicare = 0;
+try { scelte = JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) {}
+try { daPubblicare = Number(localStorage.getItem(CHIAVE + '.da')) || 0; } catch (e) {}
+const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(scelte)); localStorage.setItem(CHIAVE + '.da', daPubblicare); } catch (e) {} };
+
+// formato naturale di ogni foto (senza scaricarla due volte)
+const formati = {};
+function formatoFoto(url){
+  if(!formati[url]) formati[url] = new Promise(ok => {
+    const im = new Image();
+    im.onload = () => ok(im.naturalWidth / im.naturalHeight || 1.5);
+    im.onerror = () => ok(1.5);
+    im.src = url;
+  });
+  return formati[url];
+}
+
+const maiuscola = t => t.charAt(0).toUpperCase() + t.slice(1);
+// «Appartamento in vendita a Teramo» → «Appartamento in vendita» / «a Teramo», come sul ledwall
+function righe(t){
+  t = maiuscola(t);
+  const k = t.lastIndexOf(' a ');
+  return k > 0 ? [t.slice(0, k), t.slice(k + 1)] : [t];
+}
+const scelta = x => scelte[x.url] || {foto: 0, formato: '', zoom: 1, cx: .5, cy: .5};
+// formato proposto quando si comincia a ritagliare: quello standard più vicino alla foto
+const proposto = R => R >= 1.25 ? '16:9' : R <= .9 ? '4:5' : '1:1';
+
+/* ritaglio in frazioni della foto: il riquadro ha il formato scelto, centrato in (cx, cy), grande 1/zoom del massimo */
+function ritaglio(s, R){
+  const F = FORMATI[s.formato];
+  if(!F) return {x: 0, y: 0, w: 1, h: 1, F: R};
+  let w, h;
+  if(F / R >= 1){ w = 1; h = R / F; } else { h = 1; w = F / R; }
+  w /= s.zoom; h /= s.zoom;
+  const x = Math.min(Math.max(s.cx - w / 2, 0), 1 - w), y = Math.min(Math.max(s.cy - h / 2, 0), 1 - h);
+  return {x, y, w, h, F};
+}
+// mostra in un elemento la foto già ritagliata (stesso calcolo che farà il ledwall)
+function dipingi(el, url, c){
+  el.style.backgroundImage = 'url("' + url + '")';
+  el.style.backgroundSize = (100 / c.w) + '% ' + (100 / c.h) + '%';
+  el.style.backgroundPosition = (c.w < 1 ? c.x / (1 - c.w) * 100 : 0) + '% ' + (c.h < 1 ? c.y / (1 - c.h) * 100 : 0) + '%';
+}
+
+/* ---------- elenco ---------- */
+function visibili(){
+  const q = $('cerca').value.trim().toLowerCase();
+  return lista.map((x, i) => i).filter(i => {
+    const x = lista[i], ok = !!scelte[x.url];
+    if(filtro === 'da' && ok) return false;
+    if(filtro === 'ok' && !ok) return false;
+    return !q || [x.titolo, x.zona, x.codice, x.prezzo].join(' ').toLowerCase().includes(q);
+  });
+}
+function conta(){
+  const n = Object.keys(scelte).filter(u => lista.some(x => x.url === u)).length;
+  $('conta').textContent = lista.length + ' annunci · ' + n + ' sistemati';
+  $('stato').textContent = daPubblicare ? daPubblicare + (daPubblicare === 1 ? ' modifica' : ' modifiche') + ' da pubblicare' : 'Tutto pubblicato';
+  $('aggiorna').disabled = !daPubblicare;
+}
+async function miniatura(el, x){
+  const s = scelta(x), url = x.foto[s.foto] || x.foto[0], R = await formatoFoto(url), c = ritaglio(s, R);
+  const lato = 64, w = c.F >= 1 ? lato : lato * c.F, h = c.F >= 1 ? lato / c.F : lato;
+  el.innerHTML = '<span style="display:block;width:' + w + 'px;height:' + h + 'px"></span>';
+  dipingi(el.firstChild, url, c);
+}
+function disegnaLista(){
+  const v = visibili(), ol = $('lista');
+  ol.textContent = '';
+  if(!v.length){ ol.innerHTML = '<li class="vuoto mono">Nessun annuncio</li>'; return; }
+  v.forEach(i => {
+    const x = lista[i], s = scelte[x.url], [a, b] = righe(x.titolo);
+    const li = document.createElement('li');
+    li.innerHTML = '<button type="button" class="voce' + (i === attuale ? ' on' : '') + '" data-i="' + i + '">' +
+      '<span class="i mono">' + String(i + 1).padStart(2, '0') + '</span><span class="mini"></span>' +
+      '<span class="t"><b>' + a + '</b><span>' + (b || x.zona || '') + '</span></span>' +
+      '<span class="s mono">' + x.prezzo + '<em>' + (s ? NOMI[s.formato] + ' · foto ' + (s.foto + 1) : 'Da sistemare') + '</em></span></button>';
+    ol.append(li);
+    miniatura(li.querySelector('.mini'), x);
+  });
+}
+$('lista').addEventListener('click', e => { const b = e.target.closest('.voce'); if(b) apri(Number(b.dataset.i)); });
+
+/* ---------- editor ---------- */
+let R = 1.5;                                                     // formato della foto aperta
+async function apri(i){
+  attuale = i;
+  document.querySelectorAll('.voce').forEach(b => b.classList.toggle('on', Number(b.dataset.i) === i));
+  const x = lista[i], s = scelta(x), [a, b] = righe(x.titolo), url = x.foto[s.foto] || x.foto[0];
+  $('ed').innerHTML = `
+    <div class="eh">
+      <span class="mono">Annuncio ${String(i + 1).padStart(2, '0')} / ${lista.length} · ${x.codice || ''}</span>
+      <h2>${a}${b ? ' <span class="it">' + b + '</span>' : ''}</h2>
+      <span class="pr">${x.prezzo}</span>
+      <a class="mono" href="${x.url}" target="_blank" rel="noopener">Scheda sul sito ↗</a>
+    </div>
+    <div class="sez sez--piena"><span class="mono"><b>01</b>Foto di copertina · clicca quella da usare</span>
+      <div class="foto">${x.foto.map((f, k) => `<button type="button" data-k="${k}" class="${k === s.foto ? 'on' : ''}" style="background-image:url('${f}')" aria-label="Foto ${k + 1}"><span class="mono">${k + 1}</span></button>`).join('')}</div></div>
+    <div class="sez sez--piena"><span class="mono"><b>02</b>Formato</span>
+      <div class="fmt">${Object.keys(FORMATI).map(k => `<button type="button" data-f="${k}" class="mono${k === s.formato ? ' on' : ''}"><i style="width:${k ? 22 * FORMATI[k] : 30}px${k ? '' : ';border-style:dashed'}"></i>${NOMI[k]}</button>`).join('')}</div></div>
+    <div class="sez"><span class="mono"><b>03</b>Ritaglio <span id="aiuto"></span></span>
+      <div class="palco" id="palco"><div class="pic" id="pic"><img id="picImg" src="${url}" alt=""><div class="box" id="box"></div></div></div>
+      <div class="zoom mono" id="zoomR"><span>Zoom</span><input type="range" id="zoom" min="1" max="4" step=".01" value="${s.zoom}"><button type="button" class="btn mono" id="centra">Centra</button></div></div>
+    <div class="sez"><span class="mono"><b>04</b>Sul ledwall</span>
+      <div class="led"><div class="card"><div class="img" id="prevImg"></div>
+        <div class="tx"><div class="sc"><h3><span>${a}</span>${b ? '<span>' + b + '</span>' : ''}</h3><div class="p">${x.prezzo}</div></div><div class="qr" id="qr"></div></div></div></div>
+      <p class="led-nota mono" id="ledNota"></p></div>
+    <div class="cmd">
+      <button type="button" class="btn mono" id="prima">← Precedente</button>
+      <button type="button" class="btn mono" id="dopo">Successivo →</button>
+      <span class="sp"></span>
+      <span class="salvato mono" id="salvato"></span>
+      <button type="button" class="btn mono" id="ripristina">Ripristina originale</button>
+    </div>`;
+  if(window.qrcode){ const q = qrcode(0, 'M'); q.addData(x.url); q.make(); $('qr').innerHTML = q.createSvgTag({scalable: true, margin: 0}); }
+  R = await formatoFoto(url);
+  if(attuale !== i) return;
+  collega(x);
+  disegnaRitaglio();
+}
+
+// dimensione della foto nel palco: intera, alta al massimo come lo schermo permette
+function misuraPalco(){
+  const palco = $('palco'), pic = $('pic');
+  if(!palco) return;
+  const W = palco.clientWidth - 24, H = Math.min(innerHeight * .5, 520);
+  let w = W, h = W / R;
+  if(h > H){ h = H; w = H * R; }
+  pic.style.width = w + 'px'; pic.style.height = h + 'px';
+}
+function disegnaRitaglio(){
+  const x = lista[attuale], s = scelta(x), c = ritaglio(s, R), url = x.foto[s.foto] || x.foto[0];
+  misuraPalco();
+  const box = $('box');
+  Object.assign(box.style, {left: c.x * 100 + '%', top: c.y * 100 + '%', width: c.w * 100 + '%', height: c.h * 100 + '%'});
+  $('pic').classList.toggle('orig', !s.formato);
+  $('zoomR').classList.toggle('off', !s.formato);
+  $('aiuto').textContent = s.formato ? '· trascina il riquadro, la rotella ingrandisce' : '· tocca la foto per ritagliarla';
+  // anteprima: la scheda del ledwall con il formato del ritaglio
+  const prev = $('prevImg');
+  prev.style.paddingTop = 100 / c.F + '%';
+  dipingi(prev, url, c);
+  $('ledNota').textContent = s.formato ? 'Ritaglio ' + NOMI[s.formato] : 'Foto intera, nel suo formato (' + R.toFixed(2).replace('.', ',') + ')';
+}
+
+function cambia(x, nuovo, conferma = true){
+  const prima = JSON.stringify(scelte[x.url] || null);
+  scelte[x.url] = Object.assign(scelta(x), nuovo);
+  const s = scelte[x.url];
+  if(!s.foto && !s.formato) delete scelte[x.url];             // tornata come in origine: niente da ricordare
+  if(JSON.stringify(scelte[x.url] || null) !== prima){ daPubblicare++; salva(); conta(); }
+  disegnaRitaglio();
+  const voce = document.querySelector('.voce[data-i="' + attuale + '"]');
+  if(voce){
+    miniatura(voce.querySelector('.mini'), x);
+    const s2 = scelte[x.url];
+    voce.querySelector('.s em').textContent = s2 ? NOMI[s2.formato] + ' · foto ' + (s2.foto + 1) : 'Da sistemare';
+  }
+  if(conferma){ $('salvato').textContent = 'Salvato'; clearTimeout(cambia.t); cambia.t = setTimeout(() => { if($('salvato')) $('salvato').textContent = ''; }, 1400); }
+}
+
+const segnaFormato = f => $('ed').querySelectorAll('.fmt button').forEach(o => o.classList.toggle('on', o.dataset.f === f));
+function collega(x){
+  // clic su una foto (anche quella già scelta): diventa la copertina e il riquadro di ritaglio compare subito
+  $('ed').querySelectorAll('.foto button').forEach(b => b.addEventListener('click', async () => {
+    const k = Number(b.dataset.k);
+    $('ed').querySelectorAll('.foto button').forEach(o => o.classList.toggle('on', o === b));
+    $('picImg').src = x.foto[k];
+    R = await formatoFoto(x.foto[k]);
+    const f = scelta(x).formato || proposto(R);
+    segnaFormato(f);
+    cambia(x, {foto: k, formato: f, zoom: 1, cx: .5, cy: .5});
+    $('palco').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  }));
+  // con la foto intera, toccarla fa partire il ritaglio nel formato proposto
+  $('pic').addEventListener('pointerdown', e => {
+    if(scelta(x).formato || e.target.closest('.box')) return;
+    const f = proposto(R);
+    segnaFormato(f);
+    cambia(x, {formato: f, zoom: 1, cx: .5, cy: .5});
+  });
+  $('ed').querySelectorAll('.fmt button').forEach(b => b.addEventListener('click', () => {
+    $('ed').querySelectorAll('.fmt button').forEach(o => o.classList.toggle('on', o === b));
+    cambia(x, {formato: b.dataset.f});
+  }));
+  $('zoom').addEventListener('input', e => cambia(x, {zoom: Number(e.target.value)}, false));
+  $('zoom').addEventListener('change', () => cambia(x, {}, true));
+  $('centra').addEventListener('click', () => { $('zoom').value = 1; cambia(x, {zoom: 1, cx: .5, cy: .5}); });
+  $('ripristina').addEventListener('click', () => {
+    $('ed').querySelectorAll('.foto button').forEach((o, k) => o.classList.toggle('on', k === 0));
+    $('ed').querySelectorAll('.fmt button').forEach(o => o.classList.toggle('on', o.dataset.f === ''));
+    $('picImg').src = x.foto[0];
+    formatoFoto(x.foto[0]).then(r => { R = r; $('zoom').value = 1; cambia(x, {foto: 0, formato: '', zoom: 1, cx: .5, cy: .5}); });
+  });
+  $('prima').addEventListener('click', () => vai(-1));
+  $('dopo').addEventListener('click', () => vai(1));
+
+  // trascinare il riquadro
+  const box = $('box'), pic = $('pic');
+  box.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    box.setPointerCapture(e.pointerId);
+    const s = scelta(x), c = ritaglio(s, R), P = pic.getBoundingClientRect();
+    const via = {px: e.clientX, py: e.clientY, cx: c.x + c.w / 2, cy: c.y + c.h / 2};
+    const muovi = ev => {
+      const cx = Math.min(Math.max(via.cx + (ev.clientX - via.px) / P.width, c.w / 2), 1 - c.w / 2);
+      const cy = Math.min(Math.max(via.cy + (ev.clientY - via.py) / P.height, c.h / 2), 1 - c.h / 2);
+      cambia(x, {cx, cy}, false);
+    };
+    const fine = () => { box.removeEventListener('pointermove', muovi); box.removeEventListener('pointerup', fine); box.removeEventListener('pointercancel', fine); cambia(x, {}, true); };
+    box.addEventListener('pointermove', muovi);
+    box.addEventListener('pointerup', fine);
+    box.addEventListener('pointercancel', fine);
+  });
+  // rotella = zoom
+  $('palco').addEventListener('wheel', e => {
+    if(!scelta(x).formato) return;
+    e.preventDefault();
+    const z = Math.min(Math.max(scelta(x).zoom * (1 - e.deltaY * .0015), 1), 4);
+    $('zoom').value = z;
+    cambia(x, {zoom: z}, false);
+    clearTimeout(collega.t); collega.t = setTimeout(() => cambia(x, {}, true), 400);
+  }, {passive: false});
+}
+
+function vai(d){
+  const v = visibili();
+  if(!v.length) return;
+  const k = v.indexOf(attuale);
+  const i = v[(k + d + v.length) % v.length];
+  apri(i);
+  const b = document.querySelector('.voce[data-i="' + i + '"]');
+  if(b) b.scrollIntoView({block: 'nearest'});
+}
+addEventListener('keydown', e => {
+  if(e.target.matches('input')) return;
+  if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); vai(1); }
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); vai(-1); }
+});
+addEventListener('resize', () => { if($('pic')) disegnaRitaglio(); });
+
+document.querySelectorAll('.filtri button').forEach(b => b.addEventListener('click', () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll('.filtri button').forEach(o => o.classList.toggle('on', o === b));
+  disegnaLista();
+}));
+$('cerca').addEventListener('input', disegnaLista);
+
+/* ---------- aggiorna (prova: il collegamento al ledwall non c'è ancora) ---------- */
+$('aggiorna').addEventListener('click', () => {
+  daPubblicare = 0; salva(); conta();
+  const ora = new Date().toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'});
+  $('stato').textContent = 'Pubblicato alle ' + ora;
+  const a = $('avviso');
+  a.textContent = 'Versione di prova · le scelte sono salvate in questo browser; il collegamento agli schermi del ledwall arriva nel prossimo passaggio.';
+  a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 3800);
+});
+
+/* ---------- avvio ---------- */
+(async () => {
+  try{
+    const r = await fetch('/kiama-ledwall/data/immobili.json?t=' + Date.now(), {cache: 'no-store'});
+    lista = (await r.json()).filter(x => x.foto && x.foto.length);
+  }catch(e){ lista = []; }
+  conta();
+  disegnaLista();
+  if(lista.length) apri(0);
+})();
+</script>
+</body>
+</html>

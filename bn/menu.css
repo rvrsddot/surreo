@@ -23,6 +23,20 @@
 .mn__lg span.on{background:var(--w);color:var(--k)}
 .mn__led{display:inline-flex;gap:8px;border:1px solid rgba(255,255,255,.5);padding:4px 8px;margin-bottom:18px;text-transform:uppercase}
 .mn__led:hover{background:var(--w);color:var(--k);text-decoration:none!important}
+/* Ledwall con password: stesso aspetto del pulsante; dopo la password due pulsanti */
+.mn__ledw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mn__ledw .mn__led{appearance:none;background:none;color:var(--w);font:inherit;cursor:pointer;margin-bottom:0}
+.mn__ledw .mn__led:hover{background:var(--w);color:var(--k)}
+.mn__ledw .mn__led--k{background:var(--w);color:var(--k);border-color:var(--w)}
+.mn__ledw .mn__led--k:hover{background:none;color:var(--w)}
+.mn__pw{display:flex;width:100%;border:1px solid rgba(255,255,255,.5)}
+.mn__pw label{flex:1;display:flex;align-items:center;gap:8px;padding:0 8px;min-width:0}
+.mn__pw label span{color:var(--g);flex:none}
+.mn__pw input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--w);font:400 13px var(--mono);padding:6px 0;letter-spacing:.2em}
+.mn__pw button{appearance:none;flex:none;background:var(--w);color:var(--k);border:0;padding:6px 10px;cursor:pointer;font:inherit;text-transform:uppercase}
+.mn__pwerr{width:100%;color:var(--g);min-height:1em}
+.mn__ledw.no .mn__pw{animation:mnNo .35s}
+@keyframes mnNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .mn__leg{color:var(--g);display:flex;gap:14px;margin-top:14px}
 .mn__leg a:hover{color:var(--w)}
 /* voci */

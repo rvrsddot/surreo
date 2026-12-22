@@ -28,7 +28,7 @@
           <div><dt>${T('Scrivici', 'Write to us')}</dt><dd><a href="mailto:surreocreative@gmail.com">surreocreative@gmail.com</a><br><a href="https://wa.me/393313510091">WhatsApp +39 331 3510091</a></dd></div>
           <div><dt>${T('Segui', 'Follow')}</dt><dd><a href="https://www.instagram.com/surreo_studio/" target="_blank" rel="noopener">Instagram @surreo_studio</a></dd></div>
         </dl>
-        <div><a class="mn__led mono" href="/kiama-ledwall/">Ledwall <span>↗</span></a>
+        <div><div class="mn__ledw mono" id="ledw"></div>
           <dt style="color:var(--g);margin-bottom:6px">${T('Lingua', 'Language')}</dt><span class="mn__lg"><span data-l="it">IT</span><span data-l="en">EN</span></span>
           <div class="mn__leg"><a href="/cv.html">CV</a><a href="/cv2.html">CV2</a><a href="/privacy.html">Privacy</a><span>© 2026</span></div></div>
       </aside>
@@ -60,4 +60,31 @@
   document.getElementById('menuClose').addEventListener('click', () => set(false));
   mn.querySelectorAll('.mn__nav a, .mn__logo').forEach(a => a.addEventListener('click', () => set(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('open')) set(false); });
+
+  /* Ledwall KIAMA: un clic chiede la password, poi compaiono «Ledwall» (gli schermi) e «Setup ledwall».
+     Sbloccato resta sbloccato finché il browser è aperto. */
+  const LED_PW = '1';
+  const ledw = document.getElementById('ledw');
+  const sbloccato = () => { try { return sessionStorage.getItem('kiama.ledwall') === 'ok'; } catch (e) { return false; } };
+  const ledStato = s => {
+    if (s === 'chiuso') ledw.innerHTML = `<button type="button" class="mn__led" id="ledApri">Ledwall <span>→</span></button>`;
+    if (s === 'password') ledw.innerHTML = `<form class="mn__pw" id="ledPw" autocomplete="off">
+        <label><span>Password</span><input type="password" id="ledIn" aria-label="Password ledwall" autocomplete="current-password"></label>
+        <button type="submit">${T('Entra', 'Enter')} →</button></form><span class="mn__pwerr" id="ledErr" aria-live="polite"></span>`;
+    if (s === 'aperto') ledw.innerHTML = `<a class="mn__led" href="/kiama-ledwall/" target="_blank" rel="noopener">Ledwall <span>↗</span></a>
+        <a class="mn__led mn__led--k" href="/kiama-ledwall/setup.html">Setup ledwall <span>→</span></a>`;
+    if (s === 'chiuso') document.getElementById('ledApri').addEventListener('click', () => { ledStato('password'); document.getElementById('ledIn').focus(); });
+    if (s === 'password') document.getElementById('ledPw').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('ledIn'), v = inp.value;
+      if (v !== LED_PW) {
+        document.getElementById('ledErr').textContent = v ? T('Password errata', 'Wrong password') : T('Scrivi la password', 'Type the password');
+        ledw.classList.remove('no'); void ledw.offsetWidth; ledw.classList.add('no');
+        inp.select(); return;
+      }
+      try { sessionStorage.setItem('kiama.ledwall', 'ok'); } catch (err) {}
+      ledStato('aperto');
+    });
+  };
+  ledStato(sbloccato() ? 'aperto' : 'chiuso');
 })();
