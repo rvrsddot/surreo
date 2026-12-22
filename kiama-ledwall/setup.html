@@ -98,6 +98,12 @@
   .fmt button + button{border-left:var(--line)}
   .fmt button i{display:block;border:1px solid currentColor;height:22px}
   .fmt button.on{background:var(--k);color:var(--w)}
+  /* 16:9 consigliato: verde, con «Clicca qui» finché non è scelto */
+  .fmt button[data-f="16:9"]{background:#1e9e50;color:#fff}
+  .fmt button[data-f="16:9"]:hover{background:#178543}
+  .fmt button[data-f="16:9"].on{background:#0f6b33;box-shadow:inset 0 0 0 3px var(--k)}
+  .fmt .qui{font-weight:700;letter-spacing:.04em}
+  .fmt button.on .qui{display:none}
 
   /* ritaglio: la foto intera, il riquadro si sposta trascinandolo, la rotella o il cursore lo ingrandiscono */
   .palco{position:relative;display:flex;justify-content:center;align-items:center;background:#e6e6e2;padding:12px;user-select:none;touch-action:none}
@@ -247,8 +253,8 @@ function righe(t){
   return k > 0 ? [t.slice(0, k), t.slice(k + 1)] : [t];
 }
 const scelta = x => scelte[x.url] || {foto: 0, formato: '', zoom: 1, cx: .5, cy: .5};
-// formato proposto quando si comincia a ritagliare: quello standard più vicino alla foto
-const proposto = R => R >= 1.25 ? '16:9' : R <= .9 ? '4:5' : '1:1';
+// formato proposto quando si comincia a ritagliare
+const proposto = () => '16:9';   // formato di partenza: sempre 16:9
 
 /* ritaglio in frazioni della foto: il riquadro ha il formato scelto, centrato in (cx, cy), grande 1/zoom del massimo */
 function ritaglio(s, R){
@@ -321,7 +327,7 @@ async function apri(i){
     <div class="sez sez--piena"><span class="mono"><b>01</b>Foto di copertina · clicca quella da usare</span>
       <div class="foto">${x.foto.map((f, k) => `<button type="button" data-k="${k}" class="${k === s.foto ? 'on' : ''}" style="background-image:url('${f}')" aria-label="Foto ${k + 1}"><span class="mono">${k + 1}</span></button>`).join('')}</div></div>
     <div class="sez sez--piena"><span class="mono"><b>02</b>Formato</span>
-      <div class="fmt">${Object.keys(FORMATI).map(k => `<button type="button" data-f="${k}" class="mono${k === s.formato ? ' on' : ''}"><i style="width:${k ? 22 * FORMATI[k] : 30}px${k ? '' : ';border-style:dashed'}"></i>${NOMI[k]}</button>`).join('')}</div></div>
+      <div class="fmt">${Object.keys(FORMATI).map(k => `<button type="button" data-f="${k}" class="mono${k === s.formato ? ' on' : ''}"><i style="width:${k ? 22 * FORMATI[k] : 30}px${k ? '' : ';border-style:dashed'}"></i>${NOMI[k]}${k === '16:9' ? '<span class="qui">Clicca qui</span>' : ''}</button>`).join('')}</div></div>
     <div class="sez"><span class="mono"><b>03</b>Ritaglio <span id="aiuto"></span></span>
       <div class="palco" id="palco"><div class="pic" id="pic"><img id="picImg" src="${url}" alt=""><div class="box" id="box"></div></div></div>
       <div class="zoom mono" id="zoomR"><span>Zoom</span><input type="range" id="zoom" min="1" max="4" step=".01" value="${s.zoom}"><button type="button" class="btn mono" id="centra">Centra</button></div></div>
